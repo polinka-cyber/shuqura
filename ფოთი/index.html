@@ -1,0 +1,1655 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ჩემი ფოთი</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wdth,wght@62.5..100,600..900&display=swap">
+<style>
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* განლაგება: ზღვისფერი თავი შუქურით, დიდი ღილაკები, თითო განყოფილება ცალკე ხედად */
+:root{
+  --bg:#f2f7f9; --card:#ffffff; --fg:#10252e; --muted:#4a626c; --line:#c9d8dc;
+  --sea:#0d4a5c; --on-sea:#f2fafb; --accent:#b8342a; --on-accent:#ffffff; --beam:#ffd36b;
+  --display:"Noto Serif Georgian",serif; --body:"Noto Sans Georgian",system-ui,sans-serif; --title:#2c2f6e;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--title:#ffd5b5}}
+:root[data-theme="dark"]{--title:#ffd5b5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#132634; --card:#1b3344; --fg:#eef6f8; --muted:#a6c0cc; --line:#2d4d61;
+  --sea:#163d52; --on-sea:#eef8fa; --accent:#ff8a7a; --on-accent:#2a0a06; --beam:#ffd36b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#132634; --card:#1b3344; --fg:#eef6f8; --muted:#a6c0cc; --line:#2d4d61;
+  --sea:#163d52; --on-sea:#eef8fa; --accent:#ff8a7a; --on-accent:#2a0a06; --beam:#ffd36b; color-scheme:dark}
+body{
+  background:var(--bg);
+  min-height:100dvh;
+  color:var(--fg);
+  font:1.0625rem/1.65 var(--body);
+}
+*{box-sizing:border-box}
+.wrap{max-width:56rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--sea);color:var(--on-sea)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;padding-block:.75rem}
+.brand{font:700 1.25rem var(--display);color:inherit;text-decoration:none}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;padding-block:1rem 0}
+.hero>div{padding-bottom:1.15rem;min-width:0}
+h1{font:700 clamp(1.7rem,6vw,2.7rem)/1.3 var(--display);margin:0 0 .5rem;text-wrap:balance}
+h2{font:700 1.6rem/1.35 var(--display);margin:0;text-wrap:balance}
+h3{font-size:1.1rem;margin:0}
+p{margin:0;max-width:62ch}
+
+/* მთავარი კონტეინერის გალამაზება და რბილი გადასვლა */
+main.wrap{
+  position:relative;
+  margin-top:.5rem;
+  padding-block:1.35rem 2.75rem;
+  border-radius:24px 24px 0 0;
+  background:
+    radial-gradient(circle at 12% 4%,rgba(15,118,110,.08),transparent 42%),
+    radial-gradient(circle at 88% 12%,rgba(29,99,176,.08),transparent 44%),
+    linear-gradient(180deg,
+      color-mix(in srgb,var(--bg) 96%,transparent) 0%,
+      color-mix(in srgb,var(--card) 62%,var(--bg)) 22%,
+      color-mix(in srgb,var(--card) 45%,var(--bg)) 68%,
+      var(--bg) 100%);
+  box-shadow:0 -8px 28px rgba(15,45,70,.05);
+}
+:root[data-theme="dark"] main.wrap{
+  box-shadow:0 -8px 28px rgba(0,0,0,.22);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) main.wrap{
+    box-shadow:0 -8px 28px rgba(0,0,0,.22);
+  }
+}
+
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+@media(min-width:44rem){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}}
+.tile{display:flex;flex-direction:column;gap:.5rem;background:var(--card);color:var(--fg);text-decoration:none;border:2px solid var(--line);border-radius:14px;padding:1.1rem;min-height:9.5rem;overflow-wrap:anywhere}
+.tile:hover{border-color:var(--accent)}
+.tile svg{width:2.5rem;height:2.5rem;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile strong{line-height:1.4}
+.tile span{color:var(--muted);font-size:.875rem;line-height:1.5}
+section{display:flex;flex-direction:column;gap:1.1rem}
+button,.btn{font:600 1rem var(--body);min-height:3rem;padding:.5rem 1.1rem;border-radius:8px;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--fg)}
+button[aria-pressed="true"],button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:3px solid var(--beam);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}
+.list{display:flex;flex-direction:column;gap:.85rem;margin:0;padding:0;list-style:none}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.15rem;display:flex;flex-direction:column;gap:.45rem;min-width:0;overflow-wrap:anywhere;box-shadow:0 4px 14px rgba(10,25,60,.07)}
+.meta{color:var(--muted);font-size:.92rem}
+.tag{align-self:flex-start;font-size:.8rem;border:1px dashed var(--muted);color:var(--muted);border-radius:4px;padding:0 .5rem}
+.note{border:2px dashed var(--line);border-radius:12px;padding:.85rem 1rem;color:var(--muted);font-size:.95rem}
+label{display:flex;flex-direction:column;gap:.35rem;font-weight:600}
+input,select,textarea{font:1rem var(--body);width:100%;min-height:3rem;padding:.6rem .75rem;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+form{display:flex;flex-direction:column;gap:1rem;max-width:32rem}
+#preview{max-height:14rem;border-radius:8px;align-self:flex-start}
+.phone{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+.num{font:700 2rem var(--display);color:var(--accent);user-select:all}
+.time{list-style:none;margin:0;padding:0 0 0 1.25rem;border-left:3px solid var(--accent);display:flex;flex-direction:column;gap:1.5rem}
+.time b{font:700 1.2rem var(--display);color:var(--accent);display:block}
+.status{font-weight:600}
+
+/* ფუტერი და გალამაზებული ადმინისტრატორის ღილაკი */
+footer{
+  display:flex;align-items:center;justify-content:flex-end;gap:.85rem;flex-wrap:wrap;
+  color:var(--muted);font-size:.875rem;padding-block:.65rem 2.35rem;
+}
+footer a{color:inherit}
+#footAdm{
+  position:relative;
+  display:inline-flex;align-items:center;gap:.55rem;
+  padding:.55rem 1.15rem .55rem .95rem;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:700;font-size:.86rem;letter-spacing:.01em;
+  color:#ffffff;
+  background:linear-gradient(135deg,#0f6d66 0%,#1d4ed8 55%,#4338ca 100%);
+  border:1.5px solid rgba(255,255,255,.28);
+  box-shadow:0 6px 18px rgba(29,78,216,.26),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,filter .2s ease,border-color .2s ease;
+}
+#footAdm::before{
+  content:"";
+  width:1.15rem;height:1.15rem;flex:none;
+  border-radius:50%;
+  background:rgba(255,255,255,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd36b' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='11' width='18' height='10' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0110 0v4'/%3E%3C/svg%3E") center/0.72rem 0.72rem no-repeat;
+  box-shadow:0 0 0 2px rgba(255,211,107,.35);
+  transition:transform .2s ease,background-color .2s ease;
+}
+#footAdm::after{
+  content:"→";
+  font-weight:700;font-size:.9rem;line-height:1;
+  color:var(--beam);
+  transition:transform .18s ease;
+}
+#footAdm:hover{
+  transform:translateY(-2px);
+  border-color:rgba(255,211,107,.75);
+  box-shadow:0 10px 24px rgba(29,78,216,.36),0 0 18px rgba(255,211,107,.16),inset 0 1px 0 rgba(255,255,255,.45);
+  filter:brightness(1.06);
+}
+#footAdm:hover::before{
+  transform:scale(1.08);
+  background-color:rgba(255,211,107,.24);
+}
+#footAdm:hover::after{
+  transform:translateX(3px);
+}
+#footAdm:active{
+  transform:translateY(0);
+  box-shadow:0 4px 12px rgba(29,78,216,.25);
+}
+:root[data-theme="dark"] #footAdm{
+  background:linear-gradient(135deg,#14867d 0%,#2563eb 55%,#4f46e5 100%);
+  box-shadow:0 6px 20px rgba(0,0,0,.38),0 0 14px rgba(99,102,241,.22),inset 0 1px 0 rgba(255,255,255,.32);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #footAdm{
+    background:linear-gradient(135deg,#14867d 0%,#2563eb 55%,#4f46e5 100%);
+    box-shadow:0 6px 20px rgba(0,0,0,.38),0 0 14px rgba(99,102,241,.22),inset 0 1px 0 rgba(255,255,255,.32);
+  }
+}
+
+/* მზის ჩასვლა შავ ზღვაზე — ზედა გადასვლის გარეშე */
+header{background:linear-gradient(180deg,#1a2f6b 0%,#454994 38%,#ad5282 68%,#cf5c46 100%);color:#fff;margin-top:0;padding-top:0;overflow-x:clip}
+.brand,h1,h2,.time b,.num{font-family:var(--display);font-stretch:80%;font-weight:850;letter-spacing:.02em}
+.brand{font-size:1.5rem;display:inline-block;padding:.5rem 0}
+h1{font-size:clamp(2rem,7.5vw,3.4rem);line-height:1.25;text-shadow:0 2px 12px rgba(10,15,50,.45)}
+.hero-sub{
+  font-family:var(--body);
+  font-weight:500;
+  font-size:clamp(.86rem,2.1vw,.98rem);
+  line-height:1.55;
+  letter-spacing:.015em;
+  color:#fff8e7;
+  margin-top:.25rem;
+  max-width:66ch;
+  text-shadow:0 1px 8px rgba(10,15,50,.55);
+}
+h2{font-size:2rem;color:var(--title)}
+.hero p{text-shadow:0 1px 6px rgba(10,15,50,.6)}
+
+/* სცენა: შუქურა სრულად ჩანს და ფონი რბილად ერწყმის გვერდს */
+#sceneBox{position:relative;width:100%;overflow:visible}
+.scene{display:block;width:100%;height:clamp(15rem,37vw,22rem);overflow:visible}
+#sceneBox::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:6.5rem;
+  background:linear-gradient(to bottom,
+    transparent 0%,
+    color-mix(in srgb,var(--bg) 15%,transparent) 30%,
+    color-mix(in srgb,var(--bg) 55%,transparent) 62%,
+    color-mix(in srgb,var(--bg) 88%,transparent) 85%,
+    var(--bg) 100%);
+  pointer-events:none;
+}
+
+/* შუქურის სხივის ბრუნვა ტელეფონსა და კომპიუტერზე */
+#beamSpin{
+  transform-origin:0px 0px;
+  animation:lighthouseSpin 7.5s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+#lanternGlow{
+  animation:lanternPulse 3.75s ease-in-out infinite;
+}
+@keyframes lighthouseSpin{
+  0%{transform:scaleX(1) skewY(-1.5deg);opacity:.86}
+  25%{transform:scaleX(.1) skewY(0deg);opacity:.42}
+  50%{transform:scaleX(-1) skewY(1.5deg);opacity:.88}
+  75%{transform:scaleX(-.1) skewY(0deg);opacity:.42}
+  100%{transform:scaleX(1) skewY(-1.5deg);opacity:.86}
+}
+@keyframes lanternPulse{
+  0%,100%{opacity:.95;transform:scale(1)}
+  50%{opacity:.6;transform:scale(.88)}
+}
+
+/* ზღვის ტალღების ნაზი მოძრაობა */
+#waveBack{animation:waveDriftBack 10s ease-in-out infinite}
+#waveMid{animation:waveDriftMid 8s ease-in-out infinite}
+#waveFront{animation:waveDriftFront 6.5s ease-in-out infinite}
+@keyframes waveDriftBack{
+  0%,100%{transform:translateX(0)}
+  50%{transform:translateX(-16px)}
+}
+@keyframes waveDriftMid{
+  0%,100%{transform:translateX(0)}
+  50%{transform:translateX(15px)}
+}
+@keyframes waveDriftFront{
+  0%,100%{transform:translateX(0)}
+  50%{transform:translateX(-18px)}
+}
+@media (prefers-reduced-motion:reduce){
+  #beamSpin,#lanternGlow,#waveBack,#waveMid,#waveFront,#footAdm,#footAdm::before,#footAdm::after{animation:none;transition:none}
+}
+
+/* მთავარი ბარათები */
+.tile{border:0;color:#fff;box-shadow:0 6px 18px rgba(10,25,60,.16);transition:transform .16s ease,box-shadow .16s ease}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(10,25,60,.22)}
+.tile span{color:rgba(255,255,255,.92)}
+.tile svg{stroke:#fff;background:rgba(255,255,255,.18);border-radius:50%;padding:.5rem;width:3.25rem;height:3.25rem}
+.tile:nth-child(1){background:linear-gradient(145deg,#0f766e,#115e75)}
+.tile:nth-child(2){background:linear-gradient(145deg,#c2412d,#9d2449)}
+.tile:nth-child(3){background:linear-gradient(145deg,#7e3a8c,#4c3694)}
+.tile:nth-child(4){background:linear-gradient(145deg,#1d63b0,#25458f)}
+.tile:nth-child(5){background:linear-gradient(145deg,#a65a00,#92400e)}
+.tile:nth-child(6){background:linear-gradient(145deg,#2c7a4b,#17604f)}
+.tile:nth-child(7){background:linear-gradient(145deg,#0b6b8a,#0a4a6e)}
+.tile:nth-child(8){background:linear-gradient(145deg,#c77a12,#a2481c)}
+.tile:nth-child(9){background:linear-gradient(145deg,#b0306a,#7a2a8a)}
+
+/* ბარათების ბადეები */
+#places,#services,#trainList,#busList,#cityList{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,16.5rem),1fr));
+  gap:.9rem;
+  align-items:stretch;
+}
+#places>.item,#services>.item,#trainList>.item,#busList>.item,#cityList>.item{height:100%}
+
+/* განცხადებების (ადგილობრივი ბაზარი) და აფიშის ნაზი ფერთა გადასვლა და ჩარჩოები */
+#market{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,16.5rem),1fr));
+  gap:.9rem;
+  align-items:stretch;
+  padding:.95rem;
+  border-radius:18px;
+  background:linear-gradient(135deg,
+    color-mix(in srgb,#d7eef7 72%,var(--card)) 0%,
+    color-mix(in srgb,#ebe3f7 68%,var(--card)) 52%,
+    color-mix(in srgb,#fae6d8 72%,var(--card)) 100%);
+  border:1px solid color-mix(in srgb,var(--line) 65%,#8ec2d6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 6px 18px rgba(15,65,90,.06);
+}
+#events{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,16.5rem),1fr));
+  gap:.9rem;
+  align-items:stretch;
+}
+#market>.item{
+  height:100%;
+  background:linear-gradient(145deg,
+    color-mix(in srgb,var(--card) 82%,#e3f3fa) 0%,
+    color-mix(in srgb,var(--card) 78%,#f3ebfa) 55%,
+    color-mix(in srgb,var(--card) 76%,#fceae0) 100%);
+  border:1.5px solid color-mix(in srgb,var(--line) 65%,#9cc7d8);
+  transition:transform .18s ease,box-shadow .22s ease,border-color .22s ease,filter .22s ease;
+}
+#market>.item:nth-child(3n+2){
+  background:linear-gradient(145deg,
+    color-mix(in srgb,var(--card) 80%,#e5f5ec) 0%,
+    color-mix(in srgb,var(--card) 78%,#e2f0fa) 55%,
+    color-mix(in srgb,var(--card) 78%,#f4eaf8) 100%);
+  border-color:color-mix(in srgb,var(--line) 65%,#9fd0bc);
+}
+#market>.item:nth-child(3n){
+  background:linear-gradient(145deg,
+    color-mix(in srgb,var(--card) 80%,#fce9e0) 0%,
+    color-mix(in srgb,var(--card) 78%,#f5e8f7) 55%,
+    color-mix(in srgb,var(--card) 78%,#e2f2f8) 100%);
+  border-color:color-mix(in srgb,var(--line) 65%,#deb7a7);
+}
+#market>.item:hover{
+  transform:translateY(-2px);
+  border-color:#5ba0b8;
+  box-shadow:0 8px 22px rgba(15,65,90,.14);
+  filter:brightness(1.01);
+}
+#events>.item{
+  height:100%;
+  background:linear-gradient(145deg,var(--card) 0%,color-mix(in srgb,var(--card) 86%,#dceef5) 55%,color-mix(in srgb,var(--card) 78%,#f3e6ef) 100%);
+  border:1.5px solid color-mix(in srgb,var(--line) 75%,#9ec6d6);
+  transition:transform .18s ease,box-shadow .22s ease,border-color .22s ease,background .25s ease;
+}
+#events>.item:hover{
+  transform:translateY(-2px);
+  border-color:#5ba0b8;
+  box-shadow:0 8px 22px rgba(15,65,90,.12);
+}
+#market .tag,#events .tag{
+  background:linear-gradient(135deg,rgba(15,118,110,.14),rgba(29,95,168,.14));
+  border:1px solid rgba(15,118,110,.32);
+  color:var(--sea);
+  font-weight:600;
+  border-radius:6px;
+  padding:.1rem .55rem;
+}
+:root[data-theme="dark"] #market{
+  background:linear-gradient(135deg,#172f42 0%,#222a49 52%,#33243d 100%);
+  border-color:#34566e;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 20px rgba(0,0,0,.22);
+}
+:root[data-theme="dark"] #market>.item{
+  background:linear-gradient(145deg,#1c3c50 0%,#283254 55%,#3b2d47 100%);
+  border-color:#3a627a;
+}
+:root[data-theme="dark"] #market>.item:nth-child(3n+2){
+  background:linear-gradient(145deg,#1a403c 0%,#1d3a54 55%,#2b2f50 100%);
+  border-color:#35665e;
+}
+:root[data-theme="dark"] #market>.item:nth-child(3n){
+  background:linear-gradient(145deg,#3d2b39 0%,#293050 55%,#1b3b4e 100%);
+  border-color:#69465a;
+}
+:root[data-theme="dark"] #events>.item{
+  background:linear-gradient(145deg,var(--card) 0%,#1f3b4f 58%,#263750 100%);
+  border-color:#35586e;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #market{
+    background:linear-gradient(135deg,#172f42 0%,#222a49 52%,#33243d 100%);
+    border-color:#34566e;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 20px rgba(0,0,0,.22);
+  }
+  :root:not([data-theme="light"]) #market>.item{
+    background:linear-gradient(145deg,#1c3c50 0%,#283254 55%,#3b2d47 100%);
+    border-color:#3a627a;
+  }
+  :root:not([data-theme="light"]) #market>.item:nth-child(3n+2){
+    background:linear-gradient(145deg,#1a403c 0%,#1d3a54 55%,#2b2f50 100%);
+    border-color:#35665e;
+  }
+  :root:not([data-theme="light"]) #market>.item:nth-child(3n){
+    background:linear-gradient(145deg,#3d2b39 0%,#293050 55%,#1b3b4e 100%);
+    border-color:#69465a;
+  }
+  :root:not([data-theme="light"]) #events>.item{
+    background:linear-gradient(145deg,var(--card) 0%,#1f3b4f 58%,#263750 100%);
+    border-color:#35586e;
+  }
+}
+
+.pic{display:block;width:calc(100% + 2.3rem);max-width:none;margin:-1.15rem -1.15rem .5rem;aspect-ratio:2/1;border-radius:13px 13px 0 0}
+img.pic{object-fit:cover;height:auto}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:auto;padding-top:.55rem}
+.acts.single{grid-template-columns:1fr}
+.act{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:2.75rem;padding:.4rem .75rem;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:600 .92rem var(--body);text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
+.act:hover{border-color:var(--sea)}
+button.act{min-height:2.75rem}
+.act.go{background:#0f6d66;border-color:#0f6d66;color:#fff}
+.act.go:hover{background:#0c5852;border-color:#0c5852}
+.phones{display:flex;flex-direction:column;gap:.4rem;margin-top:.5rem}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:var(--bg);border-radius:10px;padding:.35rem .35rem .35rem .75rem}
+.tel{display:inline-flex;align-items:center;gap:.5rem;min-width:0;color:var(--fg);text-decoration:none;font-size:1.1rem;font-weight:700;user-select:all;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tel svg{flex:none;width:1.15rem;height:1.15rem;fill:none;stroke:#0f8a7f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ph .act{min-height:2.4rem;font-size:.85rem}
+.nophone{margin-top:.5rem;padding:.65rem .75rem;border-radius:10px;border:1px dashed var(--line);color:var(--muted);font-size:.95rem}
+#cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+#cats button{padding:.4rem .25rem;font-size:.9rem;overflow-wrap:anywhere}
+.mapbtn[hidden]{display:none}
+.mapbtn{display:flex;align-items:center;gap:.9rem;padding:.9rem 1rem;border-radius:14px;background:linear-gradient(135deg,#0f766e,#1d5fa8);color:#fff;text-decoration:none;box-shadow:0 6px 16px rgba(15,80,110,.25)}
+.mapbtn svg{flex:none;width:3rem;height:3rem;padding:.6rem;border-radius:50%;background:#fff;fill:none;stroke:#0f6d66;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mapbtn b{display:block;font-size:1.1rem;line-height:1.4}
+.mapbtn span{display:block;font-size:.85rem}
+details{font-size:.9rem;color:var(--muted)}
+summary{cursor:pointer;padding:.5rem 0}
+details a{display:block;color:inherit;padding:.25rem 0}
+.danger{border-color:#b8342a;color:#b8342a}
+.danger.sure{background:#b8342a;color:#fff}
+#adminTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.adm{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-direction:row}
+.adm>div{min-width:0;flex:1}
+.adm button{flex:none;white-space:nowrap;padding-inline:.9rem}
+.checks{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
+.checks label{flex-direction:row;align-items:center;gap:.5rem;font-weight:400}
+.checks input{width:1.4rem;min-height:1.4rem;height:1.4rem}
+
+/* ენის გადამრთველის ზოლი მთავარი კონტეინერის ზედა ნაწილში — შუქურისგან მოშორებით */
+.lang-toolbar{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  margin-bottom:1rem;
+}
+.lang-switch{
+  display:inline-flex;align-items:center;gap:.2rem;
+  padding:.25rem;
+  border-radius:999px;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  box-shadow:0 4px 12px rgba(15,45,70,.08);
+}
+.lang-opt{
+  min-height:2.15rem;padding:.32rem .82rem;
+  border:0;border-radius:999px;
+  background:transparent;color:var(--muted);
+  font:700 .84rem/1 var(--body);letter-spacing:.03em;
+  cursor:pointer;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.lang-opt:hover{color:var(--fg);background:color-mix(in srgb,var(--bg) 75%,var(--card))}
+.lang-opt[aria-pressed="true"]{
+  background:var(--accent);color:var(--on-accent);
+  box-shadow:0 2px 8px rgba(0,0,0,.14);
+}
+
+/* ტრანსპორტის განყოფილების ბანერი და ბარათები */
+.tr-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  padding:1.05rem 1.2rem;border-radius:14px;
+  background:linear-gradient(135deg,#0f6d66,#1d5fa8);
+  color:#fff;box-shadow:0 6px 18px rgba(15,80,110,.22);
+}
+.tr-banner-info{display:flex;align-items:center;gap:.85rem;min-width:0;flex:1}
+.tr-banner-info svg{
+  flex:none;width:2.75rem;height:2.75rem;padding:.55rem;border-radius:12px;
+  background:rgba(255,255,255,.18);stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+}
+.tr-banner-info b{display:block;font-size:1.05rem;line-height:1.35}
+.tr-banner-info span{display:block;font-size:.88rem;opacity:.92}
+.tr-banner .act{background:#fff;border-color:#fff;color:#0f4c68;font-weight:700;white-space:nowrap}
+.tr-banner .act:hover{background:#f0f7fa;border-color:#f0f7fa}
+
+.route-head{display:flex;align-items:flex-start;gap:.65rem}
+.no{
+  display:inline-grid;place-items:center;flex:none;
+  min-width:2rem;height:2rem;padding-inline:.35rem;border-radius:10px;
+  color:#fff;font:700 .9rem/1 var(--body);background:var(--c,#1d5fa8);
+}
+.route-title{font:700 1.02rem/1.4 var(--body);color:var(--fg)}
+.route-meta{display:flex;flex-wrap:wrap;gap:.4rem .85rem;margin-top:.35rem;padding-top:.5rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+.route-meta span{display:inline-flex;align-items:center;gap:.3rem}
+
+.times{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.times b{font:700 1.7rem var(--display);font-variant-numeric:tabular-nums;color:var(--title)}
+.sun{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.sun div{background:var(--bg);border-radius:10px;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.1rem}
+.sun b{font:700 1.7rem var(--display);font-variant-numeric:tabular-nums;color:var(--title)}
+.sea{display:flex;flex-direction:column;gap:.4rem}
+.sea div{display:grid;grid-template-columns:5.5rem 1fr 2.6rem;align-items:center;gap:.5rem;font-size:.9rem}
+.sea span.t{height:.9rem;border-radius:999px;background:var(--line);overflow:hidden;display:block}
+.sea i{display:block;height:100%;background:linear-gradient(90deg,#2f86a0,#e3813a)}
+.sea .now{font-weight:700;color:var(--accent)}
+textarea.fb{min-height:8rem;resize:vertical}
+.lead{margin:0;font-weight:600}
+.src{font-size:.85rem;color:var(--muted);text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#mtavari" aria-label="ჩემი ფოთი">ᲩᲔᲛᲘ ᲤᲝᲗᲘ</a>
+    </div>
+    <div class="hero" id="hero">
+      <div>
+        <h1 id="heroTitle" aria-label="ჩვენ გაგინათებთ გზას!">ᲩᲕᲔᲜ ᲒᲐᲒᲘᲜᲐᲗᲔᲑᲗ ᲒᲖᲐᲡ!</h1>
+        <p class="hero-sub" id="heroSub">როგორც შუქურა მიუძღვის მეზღვაურებს ნაპირზე, ჩვენი პლატფორმა გეხმარება საჭირო ინფორმაციის სწრაფად და მარტივად პოვნაში.</p>
+      </div>
+    </div>
+  </div>
+  <div id="sceneBox">
+    <svg class="scene" viewBox="0 0 800 275" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <!-- მზისა და სხივების რბილი გრადიენტები -->
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff9db" stop-opacity=".95"/>
+          <stop offset="55%" stop-color="#ffd36b" stop-opacity=".42"/>
+          <stop offset="100%" stop-color="#ffd36b" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="lanternAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fffce6" stop-opacity="1"/>
+          <stop offset="45%" stop-color="#ffd36b" stop-opacity=".6"/>
+          <stop offset="100%" stop-color="#ffd36b" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="beamGradL" x1="100%" y1="50%" x2="0%" y2="50%">
+          <stop offset="0%" stop-color="#fff6c2" stop-opacity=".88"/>
+          <stop offset="55%" stop-color="#ffd36b" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#ffd36b" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="beamGradR" x1="0%" y1="50%" x2="100%" y2="50%">
+          <stop offset="0%" stop-color="#fff6c2" stop-opacity=".75"/>
+          <stop offset="55%" stop-color="#ffd36b" stop-opacity=".28"/>
+          <stop offset="100%" stop-color="#ffd36b" stop-opacity="0"/>
+        </linearGradient>
+        <!-- ტალღების ნაზი ფერთა გადასვლები -->
+        <linearGradient id="waveGradBack" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#53acc7" stop-opacity=".86"/>
+          <stop offset="50%" stop-color="#338aa6" stop-opacity=".95"/>
+          <stop offset="100%" stop-color="#226b85" stop-opacity="1"/>
+        </linearGradient>
+        <linearGradient id="waveGradMid" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#3a94b0" stop-opacity=".9"/>
+          <stop offset="55%" stop-color="#257691" stop-opacity=".98"/>
+          <stop offset="100%" stop-color="#1a5a72" stop-opacity="1"/>
+        </linearGradient>
+        <linearGradient id="waveGradFront" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#287f9c" stop-opacity=".95"/>
+          <stop offset="40%" stop-color="#1d6580" stop-opacity=".98"/>
+          <stop offset="75%" stop-color="var(--bg)" stop-opacity=".85"/>
+          <stop offset="100%" stop-color="var(--bg)" stop-opacity="1"/>
+        </linearGradient>
+        <!-- შუქურის კოშკისა და კონცხის გრადიენტები -->
+        <linearGradient id="towerBody" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#e3edf2"/>
+          <stop offset="38%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#c9dae3"/>
+        </linearGradient>
+        <linearGradient id="towerStripe" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#b53826"/>
+          <stop offset="40%" stop-color="#d44733"/>
+          <stop offset="100%" stop-color="#962b1c"/>
+        </linearGradient>
+        <linearGradient id="capeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#233d52"/>
+          <stop offset="100%" stop-color="#172b3b"/>
+        </linearGradient>
+      </defs>
+
+      <!-- მზე და ნათება -->
+      <circle cx="315" cy="186" r="108" fill="url(#sunGlow)"/>
+      <circle cx="315" cy="186" r="56" fill="#fff6d6"/>
+
+      <!-- უკანა ტალღა -->
+      <path id="waveBack" d="M-60 190 Q40 175 140 190 T340 190 T540 190 T740 190 T900 190 V275 H-60 Z" fill="url(#waveGradBack)"/>
+
+      <!-- შუა ტალღა -->
+      <path id="waveMid" d="M-60 216 Q40 202 140 216 T340 216 T540 216 T740 216 T900 216 V275 H-60 Z" fill="url(#waveGradMid)"/>
+
+      <!-- დახვეწილი ფოთის შუქურა -->
+      <g id="lighthouseGroup">
+        <!-- მბრუნავი სხივები -->
+        <g transform="translate(618,62)">
+          <g id="beamSpin">
+            <polygon points="0,0 -350,-54 -350,48" fill="url(#beamGradL)"/>
+            <polygon points="0,0 180,-44 180,38" fill="url(#beamGradR)"/>
+          </g>
+          <circle id="lanternGlow" cx="0" cy="0" r="30" fill="url(#lanternAura)"/>
+        </g>
+
+        <!-- კონცხი / სანაპირო ბორცვი -->
+        <path d="M532 242 Q618 192 706 242 Z" fill="url(#capeGrad)"/>
+        <path d="M558 232 Q618 206 680 232" fill="none" stroke="#2f506b" stroke-width="2" opacity=".65"/>
+
+        <!-- კვარცხლბეკი -->
+        <rect x="590" y="213" width="56" height="11" rx="3" fill="#21384a"/>
+        <rect x="594" y="207" width="48" height="7" rx="2" fill="#d4e2ea"/>
+
+        <!-- შუქურის კორპუსი -->
+        <path d="M597 207 L606 78 H630 L639 207 Z" fill="url(#towerBody)"/>
+
+        <!-- წითელი სარტყლები (კლასიკური ზოლები) -->
+        <path d="M603.5 112 H632.5 L633.8 130 H602.2 Z" fill="url(#towerStripe)"/>
+        <path d="M600.2 158 H635.8 L637.2 178 H598.8 Z" fill="url(#towerStripe)"/>
+
+        <!-- სათვალთვალო სარკმლები კოშკზე -->
+        <rect x="615.5" y="92" width="5" height="9" rx="2.5" fill="#1e3547"/>
+        <rect x="615.5" y="139" width="5" height="10" rx="2.5" fill="#1e3547"/>
+        <rect x="615" y="186" width="6" height="11" rx="3" fill="#1e3547"/>
+
+        <!-- აივანი და მოაჯირი -->
+        <rect x="598" y="73" width="40" height="5.5" rx="2" fill="#1e3547"/>
+        <rect x="601" y="67" width="34" height="6" fill="none" stroke="#1e3547" stroke-width="1.6"/>
+        <line x1="609" y1="67" x2="609" y2="73" stroke="#1e3547" stroke-width="1.4"/>
+        <line x1="618" y1="67" x2="618" y2="73" stroke="#1e3547" stroke-width="1.4"/>
+        <line x1="627" y1="67" x2="627" y2="73" stroke="#1e3547" stroke-width="1.4"/>
+
+        <!-- ფანრის ოთახი -->
+        <rect x="607" y="51" width="22" height="17" rx="2" fill="#ffe184" stroke="#1e3547" stroke-width="1.6"/>
+        <line x1="614" y1="51" x2="614" y2="68" stroke="#1e3547" stroke-width="1.2"/>
+        <line x1="622" y1="51" x2="622" y2="68" stroke="#1e3547" stroke-width="1.2"/>
+        <circle cx="618" cy="60" r="5.5" fill="#fffdf0"/>
+
+        <!-- გუმბათი და წვერი -->
+        <path d="M603 51 Q618 33 633 51 Z" fill="url(#towerStripe)"/>
+        <circle cx="618" cy="37" r="2.5" fill="#ffd36b"/>
+        <line x1="618" y1="35" x2="618" y2="25" stroke="#1e3547" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+
+      <!-- წინა ტალღა -->
+      <path id="waveFront" d="M-60 242 Q40 228 140 242 T340 242 T540 242 T740 242 T900 242 V275 H-60 Z" fill="url(#waveGradFront)"/>
+    </svg>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="lang-toolbar" aria-label="ენის შეცვლა">
+    <div class="lang-switch" role="group" aria-label="ენის შეცვლა">
+      <button class="lang-opt" type="button" data-lang="ka" aria-pressed="true">ქარ</button>
+      <button class="lang-opt" type="button" data-lang="en" aria-pressed="false">ENG</button>
+    </div>
+  </div>
+
+  <nav id="mtavari" class="tiles" data-view aria-label="განყოფილებები"></nav>
+
+  <section id="gzamkvlevi" data-view hidden>
+    <h2 id="guideH2"></h2>
+    <div class="row" data-filter="places">
+      <button type="button" data-k="see" aria-pressed="true"></button>
+      <button type="button" data-k="eat" aria-pressed="false"></button>
+      <button type="button" data-k="stay" aria-pressed="false"></button>
+    </div>
+    <ul class="list" id="places"></ul>
+  </section>
+
+  <section id="problema" data-view hidden>
+    <h2 id="probH2"></h2>
+    <p class="note" id="probNote"></p>
+    <form id="report" novalidate>
+      <label><span id="lblPhoto"></span><input type="file" id="photo" accept="image/*"></label>
+      <img id="preview" alt="" hidden>
+      <label><span id="lblWhere"></span><input id="where"></label>
+      <label><span id="lblKind"></span><select id="kind"></select></label>
+      <a class="act go" id="whereMap" target="_blank" rel="noopener" style="align-self:flex-start" hidden></a>
+      <button class="primary" type="submit" id="btnReport"></button>
+      <p class="status" id="reportMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="afisha" data-view hidden>
+    <h2 id="evH2"></h2>
+    <p class="note" id="evNote"></p>
+    <div class="row" data-filter="events">
+      <button type="button" data-k="all" aria-pressed="true"></button>
+      <button type="button" data-k="today" aria-pressed="false"></button>
+      <button type="button" data-k="week" aria-pressed="false"></button>
+      <button type="button" data-k="free" aria-pressed="false"></button>
+    </div>
+    <ul class="list" id="events"></ul>
+  </section>
+
+  <section id="nomrebi" data-view hidden>
+    <h2 id="numH2"></h2>
+    <div class="item phone">
+      <div><h3 id="emTitle"></h3><span class="meta" id="emSub"></span></div>
+      <span class="num">112</span>
+      <button type="button" id="copy"></button>
+    </div>
+    <div class="row" id="cats">
+      <button type="button" data-c="ph" aria-pressed="true"></button>
+      <button type="button" data-c="cl" aria-pressed="false"></button>
+      <button type="button" data-c="ut" aria-pressed="false"></button>
+      <button type="button" data-c="gov" aria-pressed="false"></button>
+      <button type="button" data-c="tr" aria-pressed="false"></button>
+      <button type="button" data-c="all" aria-pressed="false"></button>
+    </div>
+    <label><span id="lblSearch"></span><input id="search" type="search"></label>
+    <a class="mapbtn" id="allMap" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.500 7 12 7 12zM12 12.5a2.500 2.500 0 100-5 2.500 2.500 0 000 5z"/></svg>
+      <div><b id="allMapT"></b><span id="allMapSub"></span></div>
+    </a>
+    <ul class="list" id="services"></ul>
+    <p class="meta" id="dirMeta"></p>
+    <details><summary id="srcSum"></summary><div id="sources"></div></details>
+  </section>
+
+  <section id="bazari" data-view hidden>
+    <h2 id="mktH2"></h2>
+    <div class="row" data-filter="market">
+      <button type="button" data-k="all" aria-pressed="true"></button>
+      <button type="button" data-k="craft" aria-pressed="false"></button>
+      <button type="button" data-k="biz" aria-pressed="false"></button>
+      <button type="button" data-k="job" aria-pressed="false"></button>
+    </div>
+    <ul class="list" id="market"></ul>
+    <h3 id="adH3"></h3>
+    <form id="ad" novalidate>
+      <label><span id="lblAdTitle"></span><input id="adTitle" maxlength="80"></label>
+      <label><span id="lblAdKind"></span><select id="adKind"></select></label>
+      <button class="primary" type="submit" id="btnAd"></button>
+      <p class="status" id="adMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="istoria" data-view hidden>
+    <h2 id="histH2"></h2>
+    <ol class="time" id="histList"></ol>
+  </section>
+
+  <section id="transporti" data-view hidden>
+    <h2 id="trH2"></h2>
+    <p class="note" id="trNote"></p>
+    <h3 id="trTrainH3"></h3>
+    <ul class="list" id="trainList"></ul>
+    <h3 id="trBusH3"></h3>
+    <ul class="list" id="busList"></ul>
+    <h3 id="trCityH3"></h3>
+    <div class="tr-banner">
+      <div class="tr-banner-info">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 011 1v11H4V5a1 1 0 011-1zM4 11h16M7 19v2M17 19v2M7.5 15h.01M16.5 15h.01"/></svg>
+        <div>
+          <b id="cityBannerT"></b>
+          <span id="cityBannerSub"></span>
+        </div>
+      </div>
+      <a class="act" id="cityOfficialBtn" href="https://potitransport.ge/services/schedules-routes/" target="_blank" rel="noopener"></a>
+    </div>
+    <ul class="list" id="cityList"></ul>
+    <div class="item" id="cityNote"></div>
+  </section>
+
+  <section id="amindi" data-view hidden>
+    <h2 id="wxH2"></h2>
+    <div class="item">
+      <h3 id="sunH3"></h3>
+      <span class="meta" id="sunDate"></span>
+      <div class="sun">
+        <div><span class="meta" id="riseLbl"></span><b id="sunRise"></b></div>
+        <div><span class="meta" id="setLbl"></span><b id="sunSet"></b></div>
+      </div>
+      <span class="meta" id="sunLen"></span>
+    </div>
+    <div class="item">
+      <h3 id="seaH3"></h3>
+      <div class="sea" id="seaBars"></div>
+      <span class="meta" id="seaNote"></span>
+      <a class="src" id="seaSrc" href="https://seatemperature.net/current/georgia/poti-sea-temperature" target="_blank" rel="noopener"></a>
+    </div>
+    <div class="item">
+      <h3 id="fcH3"></h3>
+      <span class="meta" id="fcNote"></span>
+      <div class="acts" id="wxLinks"></div>
+    </div>
+  </section>
+
+  <section id="shetavazeba" data-view hidden>
+    <h2 id="fbH2"></h2>
+    <p class="lead" id="fbLead"></p>
+    <p class="note" id="fbNote"></p>
+    <form id="fb" novalidate>
+      <label><span id="lblFbType"></span><select id="fbType"></select></label>
+      <label><span id="lblFbMsg"></span><textarea class="fb" id="fbMsg" maxlength="1000"></textarea></label>
+      <label><span id="lblFbContact"></span><input id="fbContact" maxlength="80"></label>
+      <button class="primary" type="submit" id="btnFb"></button>
+      <p class="status" id="fbOut" role="status"></p>
+    </form>
+  </section>
+
+  <section id="admin" data-view hidden>
+    <h2 id="admH2"></h2>
+    <form id="login" novalidate>
+      <label><span id="lblPass"></span><input id="pass" type="password" autocomplete="off"></label>
+      <button class="primary" type="submit" id="btnLogin"></button>
+      <p class="status" id="loginMsg" role="status"></p>
+    </form>
+    <div id="panel" hidden>
+      <p class="note" id="admNote"></p>
+      <div class="row" id="adminTabs">
+        <button type="button" data-l="places" aria-pressed="true"></button>
+        <button type="button" data-l="events" aria-pressed="false"></button>
+        <button type="button" data-l="market" aria-pressed="false"></button>
+        <button type="button" data-l="contacts" aria-pressed="false"></button>
+        <button type="button" data-l="feedback" aria-pressed="false"></button>
+      </div>
+      <h3 id="adminFormT"></h3>
+      <form id="adminForm" novalidate>
+        <label id="rCat"><span id="lblCat"></span><select id="aCat"></select></label>
+        <div id="rEv" class="checks" hidden>
+          <label><input type="checkbox" id="evToday"><span id="evTodayL"></span></label>
+          <label><input type="checkbox" id="evWeek"><span id="evWeekL"></span></label>
+          <label><input type="checkbox" id="evFree"><span id="evFreeL"></span></label>
+        </div>
+        <label><span id="lblName"></span><input id="aTitle" maxlength="80"></label>
+        <label id="rDesc"><span id="lblDesc"></span><input id="aDesc" maxlength="160"></label>
+        <label id="rAddr"><span id="lblAddr"></span><input id="aAddr" maxlength="120"></label>
+        <label id="rTel"><span id="lblTel"></span><input id="aTel" type="tel" maxlength="30"></label>
+        <label id="rHours"><span id="lblHours"></span><input id="aHours" maxlength="60"></label>
+        <button class="primary" type="submit" id="btnAdd"></button>
+        <p class="status" id="adminMsg" role="status"></p>
+      </form>
+      <h3 id="adminListT"></h3>
+      <ul class="list" id="adminList"></ul>
+      <div class="row">
+        <button type="button" id="exp"></button>
+        <button type="button" id="imp"></button>
+        <button type="button" id="reset" class="danger"></button>
+        <button type="button" id="logout"></button>
+      </div>
+      <textarea id="box" rows="8" hidden spellcheck="false"></textarea>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a href="#admin" id="footAdm"></a></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+
+let lang='ka';
+const pick=(obj,k)=>lang==='en'&&obj[k+'_en']!=null?obj[k+'_en']:obj[k];
+
+const I18N={
+  ka:{
+    title:'ჩემი ფოთი',
+    heroTitle:'ჩვენ გაგინათებთ გზას!',
+    heroSub:'როგორც შუქურა მიუძღვის მეზღვაურებს ნაპირზე, ჩვენი პლატფორმა გეხმარება საჭირო ინფორმაციის სწრაფად და მარტივად პოვნაში.',
+    sections:'განყოფილებები',
+    nav:[
+      ['#gzamkvlevi','გზამკვლევი','ვნახო, ვჭამო, დავრჩე'],
+      ['#problema','შეატყობინე პრობლემა','გზა, განათება, ნაგავი'],
+      ['#afisha','აფიშა','რა ხდება ქალაქში'],
+      ['#nomrebi','საჭირო ნომრები','აფთიაქები, სერვისები, რუკა'],
+      ['#bazari','ადგილობრივი ბაზარი','მეწარმეები და ვაკანსიები'],
+      ['#istoria','ფოთის ისტორია','ფაზისიდან დღემდე'],
+      ['#transporti','ტრანსპორტი','მატარებელი, ავტობუსი'],
+      ['#amindi','ამინდი და ზღვა','მზე, ზღვა, პროგნოზი'],
+      ['#shetavazeba','დაგვიწერეთ','თქვენი შეთავაზება']
+    ],
+    guideH2:'გზამკვლევი',
+    placeFilter:{see:'ვნახო',eat:'ვჭამო',stay:'დავრჩე'},
+    probH2:'შეატყობინე პრობლემა',
+    probNote:'ეს საცდელი ვერსიაა. შეტყობინება არსად იგზავნება. საგანგებო შემთხვევაში დარეკეთ 112-ზე.',
+    lblPhoto:'1. ფოტო (არასავალდებულო)',
+    previewAlt:'არჩეული ფოტო',
+    lblWhere:'2. ადგილი',
+    wherePh:'ქუჩა და ახლომდებარე ორიენტირი',
+    lblKind:'პრობლემის ტიპი',
+    kinds:['დაზიანებული გზა','გაფუჭებული განათება','ნაგავი','სხვა'],
+    whereMap:'ადგილის შემოწმება რუკაზე',
+    btnReport:'3. შეტყობინების შემოწმება',
+    reportSent:(k,w)=>`ფორმა შევსებულია: ${k}, ${w}. საცდელი ვერსიიდან არაფერი გაგზავნილა.`,
+    reportNeedWhere:'ჩაწერეთ ადგილი, რომ პრობლემის პოვნა შესაძლებელი იყოს.',
+    evH2:'აფიშა',
+    evNote:'ქვემოთ ნიმუშებია. ნამდვილი ღონისძიებები ჯერ არ არის დამატებული.',
+    evFilter:{all:'ყველა',today:'დღეს',week:'ამ კვირაში',free:'უფასო'},
+    numH2:'საჭირო ნომრები',
+    emTitle:'გადაუდებელი დახმარება',
+    emSub:'სასწრაფო, პოლიცია, სახანძრო',
+    copy:'ნომრის კოპირება',
+    copied:'დაკოპირდა',
+    selected:'მონიშნულია',
+    numSelected:'ნომერი მონიშნულია',
+    catFilter:{ph:'აფთიაქები',cl:'კლინიკები',ut:'კომუნალური',gov:'მერია',tr:'ტრანსპორტი',all:'ყველა'},
+    catNames:{ph:'აფთიაქი',cl:'კლინიკა',ut:'კომუნალური',gov:'მერია',tr:'ტრანსპორტი'},
+    lblSearch:'მოძებნეთ სახელით ან ქუჩით',
+    searchPh:'მაგ. რუსთაველი',
+    allMapSub:'იხსნება Google Maps-ში',
+    allMaps:{
+      ph:['ყველა აფთიაქი რუკაზე','აფთიაქი, ფოთი'],
+      cl:['კლინიკები რუკაზე','კლინიკა, ფოთი'],
+      ut:null,
+      gov:['მერია რუკაზე','ფოთის მერია'],
+      tr:['სადგური რუკაზე','ფოთის რკინიგზის სადგური'],
+      all:['ფოთის რუკა','ფოთი']
+    },
+    dirMeta:'ნომრები და საათები ინტერნეტკატალოგებიდანაა (27.11.2026). წასვლამდე გადაამოწმეთ.',
+    srcSum:'ინფორმაციის წყაროები',
+    pharmacyCatalog:'აფთიაქების კატალოგი',
+    noPhone:'ტელეფონი ვერ მოიძებნა',
+    hoursPrefix:'საათები: ',
+    viewMap:'რუკაზე ნახვა',
+    directions:'მარშრუტი',
+    copyShort:'კოპირება',
+    notFound:'ვერ მოიძებნა. სცადეთ სხვა სიტყვა ან აირჩიეთ „ყველა“.',
+    emptyCat:'ამ კატეგორიაში ჯერ არაფერია.',
+    sample:'ნიმუში',
+    artPrefix:'ილუსტრაცია: ',
+    mktH2:'ადგილობრივი ბაზარი',
+    mktFilter:{all:'ყველა',craft:'ხელოსნები',biz:'მეწარმეები',job:'ვაკანსიები'},
+    adH3:'განცხადების დამატება',
+    lblAdTitle:'სათაური',
+    lblAdKind:'კატეგორია',
+    btnAd:'ნახვა სიაში',
+    adNeedTitle:'ჩაწერეთ განცხადების სათაური.',
+    adAdded:'განცხადება სიის თავში დაემატა.',
+    trialListingDesc:'თქვენი საცდელი განცხადება. ჩანს მხოლოდ თქვენთან, გვერდის განახლებამდე.',
+    histH2:'ფაზისიდან ფოთამდე',
+    trH2:'ტრანსპორტი',
+    trNote:'გრაფიკები და ფასები იცვლება. გამგზავრებამდე გადაამოწმეთ ოფიციალურ წყაროში.',
+    trTrainH3:'მატარებლით',
+    trBusH3:'ავტობუსითა და მიკროავტობუსით',
+    trCityH3:'ქალაქის ავტობუსები',
+    cityBannerT:'ფოთის სატრანსპორტო კომპანია',
+    cityBannerSub:'ოფიციალური განრიგი, გაჩერებები და მარშრუტების რუკა',
+    cityOfficialBtn:'ოფიციალური გვერდი',
+    routeDetailsBtn:'გრაფიკი და მარშრუტი',
+    trainTicket:'ბილეთი 16 ლარიდან. იყიდება gr.com.ge-ზე.',
+    timetableBtn:'გრაფიკი და გაჩერებები',
+    ticketsBtn:'ბილეთები',
+    sourceLbl:'წყარო',
+    cityHoursPrefix:'საათები: ',
+    cityIntervalPrefix:'ინტერვალი: ',
+    cityNoteText:'საათები ბაზრიდან გასვლისაა. მარშრუტი 2 სეზონურად მალთაყვასაც ემსახურება. ფასებზე დაუკავშირდით კომპანიას:',
+    wxH2:'ამინდი და ზღვა',
+    sunH3:'მზე დღეს',
+    riseLbl:'მზის ამოსვლა',
+    setLbl:'მზის ჩასვლა',
+    dayLen:(h,m)=>`დღის ხანგრძლივობა: ${h} სთ ${m} წთ`,
+    seaH3:'ზღვის საშუალო ტემპერატურა',
+    seaNote:'საცურაო სეზონი დაახლოებით ივნისიდან ოქტომბრამდეა. მონაცემები მიახლოებითია.',
+    fcH3:'პროგნოზი',
+    fcNote:'ცოცხალი პროგნოზი ამ გვერდზე ვერ ჩანს. ქარი, ტალღები და ამინდი ნახეთ აქ:',
+    windBtn:'ქარი და ტალღები',
+    weatherBtn:'ამინდი ფოთში',
+    fbH2:'დაგვიწერეთ',
+    fbLead:'რა გვაკლია ან რა უნდა გავასწოროთ საიტზე?',
+    fbNote:'საცდელი ვერსიაა. შეთავაზება ინახება მხოლოდ ამ მოწყობილობაზე და ადმინისტრატორამდე ჯერ ვერ აღწევს.',
+    lblFbType:'თემა',
+    fbTypes:['იდეა ან შეთავაზება','ინფორმაცია უნდა შეიცვალოს','შეცდომა საიტზე','სხვა'],
+    lblFbMsg:'თქვენი შეთავაზება',
+    lblFbContact:'ტელეფონი ან ელფოსტა (არასავალდებულო)',
+    btnFb:'გაგზავნა',
+    fbNeedMsg:'ჩაწერეთ თქვენი შეთავაზება.',
+    fbSaved:'გმადლობთ! შეთავაზება შენახულია.',
+    admH2:'ადმინისტრატორი',
+    lblPass:'პაროლი',
+    btnLogin:'შესვლა',
+    wrongPass:'პაროლი არასწორია.',
+    admNote:'ცვლილებები ინახება მხოლოდ ამ ბრაუზერში და სხვა ვიზიტორები მათ ვერ ნახავენ. პაროლი კოდშია და ნამდვილ დაცვას არ იძლევა.',
+    admTabs:{places:'ადგილები',events:'აფიშა',market:'ბაზარი',contacts:'ნომრები',feedback:'შეთავაზებები'},
+    adminFormT:'ახლის დამატება',
+    lblCat:'კატეგორია',
+    lblName:'სახელი',
+    lblDesc:'აღწერა',
+    lblAddr:'მისამართი',
+    lblTel:'ტელეფონი',
+    lblHours:'სამუშაო საათები',
+    btnAdd:'დამატება',
+    adminListT:t=>'ამჟამინდელი სია: '+t,
+    needName:'ჩაწერეთ სახელი.',
+    addedTop:'დაემატა სიის თავში.',
+    delBtn:'წაშლა',
+    sureBtn:'დარწმუნებული ხართ?',
+    noFeedback:'შეთავაზებები ჯერ არ არის.',
+    emptyList:'სია ცარიელია.',
+    expBtn:'ასლის გამოტანა',
+    impBtn:'ასლის აღდგენა',
+    resetBtn:'თავიდან დაწყება',
+    logoutBtn:'გასვლა',
+    boxLabel:'ასლი',
+    impPh:'ჩასვით აქ ადრე გამოტანილი ასლი და ისევ დააჭირეთ „ასლის აღდგენას“',
+    impBad:'ასლი არასწორია.',
+    footAdm:'ადმინისტრატორი'
+  },
+  en:{
+    title:'My Poti',
+    heroTitle:'We will light your way!',
+    heroSub:'Just as a lighthouse guides sailors to shore, our platform helps you find the information you need quickly and easily.',
+    sections:'Sections',
+    nav:[
+      ['#gzamkvlevi','City guide','See, eat, stay'],
+      ['#problema','Report a problem','Road, lighting, trash'],
+      ['#afisha','Events','What’s on in the city'],
+      ['#nomrebi','Useful numbers','Pharmacies, services, map'],
+      ['#bazari','Local market','Businesses and vacancies'],
+      ['#istoria','History of Poti','From Phasis to today'],
+      ['#transporti','Transport','Train, bus'],
+      ['#amindi','Weather and sea','Sun, sea, forecast'],
+      ['#shetavazeba','Write to us','Your suggestion']
+    ],
+    guideH2:'City guide',
+    placeFilter:{see:'See',eat:'Eat',stay:'Stay'},
+    probH2:'Report a problem',
+    probNote:'This is a trial version. The report is not sent anywhere. In an emergency, call 112.',
+    lblPhoto:'1. Photo (optional)',
+    previewAlt:'Selected photo',
+    lblWhere:'2. Location',
+    wherePh:'Street and nearby landmark',
+    lblKind:'Problem type',
+    kinds:['Damaged road','Broken lighting','Trash','Other'],
+    whereMap:'Check location on map',
+    btnReport:'3. Check report',
+    reportSent:(k,w)=>`Form filled in: ${k}, ${w}. Nothing was sent from the trial version.`,
+    reportNeedWhere:'Enter the location so the problem can be found.',
+    evH2:'Events',
+    evNote:'The entries below are samples. Real events have not been added yet.',
+    evFilter:{all:'All',today:'Today',week:'This week',free:'Free'},
+    numH2:'Useful numbers',
+    emTitle:'Emergency assistance',
+    emSub:'Ambulance, police, fire',
+    copy:'Copy number',
+    copied:'Copied',
+    selected:'Selected',
+    numSelected:'Number selected',
+    catFilter:{ph:'Pharmacies',cl:'Clinics',ut:'Utilities',gov:'City Hall',tr:'Transport',all:'All'},
+    catNames:{ph:'Pharmacy',cl:'Clinic',ut:'Utilities',gov:'City Hall',tr:'Transport'},
+    lblSearch:'Search by name or street',
+    searchPh:'e.g. Rustaveli',
+    allMapSub:'Opens in Google Maps',
+    allMaps:{
+      ph:['All pharmacies on map','Pharmacy, Poti'],
+      cl:['Clinics on map','Clinic, Poti'],
+      ut:null,
+      gov:['City Hall on map','Poti City Hall'],
+      tr:['Station on map','Poti Railway Station'],
+      all:['Map of Poti','Poti']
+    },
+    dirMeta:'Numbers and hours come from online directories (27.11.2026). Check before you go.',
+    srcSum:'Information sources',
+    pharmacyCatalog:'Pharmacy catalog',
+    noPhone:'Phone not found',
+    hoursPrefix:'Hours: ',
+    viewMap:'View on map',
+    directions:'Directions',
+    copyShort:'Copy',
+    notFound:'Nothing found. Try another word or choose “All”.',
+    emptyCat:'Nothing in this category yet.',
+    sample:'Sample',
+    artPrefix:'Illustration: ',
+    mktH2:'Local market',
+    mktFilter:{all:'All',craft:'Artisans',biz:'Entrepreneurs',job:'Vacancies'},
+    adH3:'Add a listing',
+    lblAdTitle:'Title',
+    lblAdKind:'Category',
+    btnAd:'Show in list',
+    adNeedTitle:'Enter a listing title.',
+    adAdded:'Listing added to the top of the list.',
+    trialListingDesc:'Your trial listing. Visible only to you, until the page is refreshed.',
+    histH2:'From Phasis to Poti',
+    trH2:'Transport',
+    trNote:'Schedules and prices change. Check an official source before you travel.',
+    trTrainH3:'By train',
+    trBusH3:'By bus and minibus',
+    trCityH3:'City buses',
+    cityBannerT:'Poti Transport Company',
+    cityBannerSub:'Official schedules, stops and route maps',
+    cityOfficialBtn:'Official page',
+    routeDetailsBtn:'Timetable & route',
+    trainTicket:'Tickets from 16 GEL. Sold at gr.com.ge.',
+    timetableBtn:'Timetable and stops',
+    ticketsBtn:'Tickets',
+    sourceLbl:'Source',
+    cityHoursPrefix:'Hours: ',
+    cityIntervalPrefix:'Interval: ',
+    cityNoteText:'Hours are departures from the Bazari terminus. Route 2 also serves Maltakva seasonally. Contact the company about fares:',
+    wxH2:'Weather and sea',
+    sunH3:'Sun today',
+    riseLbl:'Sunrise',
+    setLbl:'Sunset',
+    dayLen:(h,m)=>`Day length: ${h} h ${m} min`,
+    seaH3:'Average sea temperature',
+    seaNote:'The swimming season is roughly June to October. Figures are approximate.',
+    fcH3:'Forecast',
+    fcNote:'A live forecast cannot be shown on this page. See wind, waves and weather here:',
+    windBtn:'Wind and waves',
+    weatherBtn:'Weather in Poti',
+    fbH2:'Write to us',
+    fbLead:'What is missing, or what should we fix on the site?',
+    fbNote:'This is a trial version. Your suggestion is saved only on this device and does not reach the administrator yet.',
+    lblFbType:'Topic',
+    fbTypes:['Idea or suggestion','Information needs to change','Error on the site','Other'],
+    lblFbMsg:'Your suggestion',
+    lblFbContact:'Phone or email (optional)',
+    btnFb:'Send',
+    fbNeedMsg:'Enter your suggestion.',
+    fbSaved:'Thank you! Your suggestion has been saved.',
+    admH2:'Administrator',
+    lblPass:'Password',
+    btnLogin:'Log in',
+    wrongPass:'Wrong password.',
+    admNote:'Changes are saved only in this browser and other visitors cannot see them. The password is in the code and does not provide real protection.',
+    admTabs:{places:'Places',events:'Events',market:'Market',contacts:'Numbers',feedback:'Suggestions'},
+    adminFormT:'Add new',
+    lblCat:'Category',
+    lblName:'Name',
+    lblDesc:'Description',
+    lblAddr:'Address',
+    lblTel:'Phone',
+    lblHours:'Opening hours',
+    btnAdd:'Add',
+    adminListT:t=>'Current list: '+t,
+    needName:'Enter a name.',
+    addedTop:'Added to the top of the list.',
+    delBtn:'Delete',
+    sureBtn:'Are you sure?',
+    noFeedback:'No suggestions yet.',
+    emptyList:'The list is empty.',
+    expBtn:'Export backup',
+    impBtn:'Restore backup',
+    resetBtn:'Start over',
+    logoutBtn:'Log out',
+    boxLabel:'Backup',
+    impPh:'Paste a previously exported backup here and press “Restore backup” again',
+    impBad:'The backup is not valid.',
+    footAdm:'Administrator'
+  }
+};
+const t=()=>I18N[lang];
+
+const data={
+ places:[
+  {k:['see'],p:'light',g:[42.133333,41.661083],t:'ფოთის შუქურა',t_en:'Poti Lighthouse',d:'1864 წლიდან მოქმედი თუჯის შუქურა. ზემოთ ასასვლელი 160 საფეხურია.',d_en:'Cast-iron lighthouse in operation since 1864. The climb to the top is 160 steps.'},
+  {k:['see'],p:'church',q:'ფოთის საკათედრო ტაძარი',t:'საკათედრო ტაძარი',t_en:'Cathedral',d:'1906–1907 წლებში აშენებული ნეობიზანტიური ტაძარი ქალაქის ცენტრში.',d_en:'Neo-Byzantine cathedral in the city center, built in 1906–1907.'},
+  {k:['see'],p:'tower',q:'ნიკო ნიკოლაძის კოშკი, ფოთი',t:'ნიკო ნიკოლაძის კოშკი',t_en:'Niko Nikoladze Tower',d:'ძველი ციხესიმაგრის კოშკი პატარა მუზეუმით.',d_en:'Tower of the old fortress with a small museum.'},
+  {k:['see'],p:'park',q:'ცენტრალური პარკი, ფოთი',t:'ცენტრალური პარკი',t_en:'Central Park',d:'სასეირნო ბილიკები და ციხის ნანგრევები.',d_en:'Walking paths and fortress ruins.'},
+  {k:['see'],p:'beach',q:'მალთაყვა, ფოთი',t:'მალთაყვის სანაპირო',t_en:'Maltakva Beach',d:'მაგნიტური ქვიშის პლაჟი ქალაქის სამხრეთით.',d_en:'Magnetic-sand beach south of the city.'},
+  {k:['see'],p:'lake',q:'პალიასტომის ტბა',t:'პალიასტომის ტბა',t_en:'Lake Paliastomi',d:'კოლხეთის ეროვნული პარკი და ნავით გასეირნება. წინასწარ დაჯავშნეთ.',d_en:'Kolkheti National Park and boat rides. Book in advance.'},
+  {k:['eat'],t:'კაფეს სახელი',t_en:'Cafe name',d:'მისამართი, სამუშაო საათები, ფასები.',d_en:'Address, opening hours, prices.',s:1},
+  {k:['stay'],t:'სასტუმროს სახელი',t_en:'Hotel name',d:'მისამართი, ტელეფონი, ფასი ღამეში.',d_en:'Address, phone, price per night.',s:1}],
+ events:[
+  {k:['today','week','free'],t:'საბავშვო ხატვის დილა',t_en:'Children’s drawing morning',d:'დღეს · უფასო',d_en:'Today · Free',s:1},
+  {k:['week'],t:'საღამოს კონცერტი',t_en:'Evening concert',d:'ამ კვირაში · ფასიანი',d_en:'This week · Paid',s:1},
+  {k:['week','free'],t:'სანაპიროს დასუფთავება',t_en:'Beach cleanup',d:'ამ კვირაში · უფასო',d_en:'This week · Free',s:1}],
+ market:[
+  {k:['craft'],t:'ხის ნაკეთობების ხელოსანი',t_en:'Woodcraft artisan',d:'შეკვეთით ავეჯი და სუვენირები.',d_en:'Furniture and souvenirs made to order.',s:1},
+  {k:['biz'],t:'საოჯახო საცხობი',t_en:'Family bakery',d:'პური და ნამცხვრები.',d_en:'Bread and pastries.',s:1},
+  {k:['job'],t:'მაღაზიის კონსულტანტი',t_en:'Shop assistant',d:'ცვლებში მუშაობა.',d_en:'Shift work.',s:1}]
+};
+
+const historyItems=[
+  {y:'ძვ. წ. VII–VI სს. მიჯნა',y_en:'Turn of the 7th–6th century BC',p:'მილეტელი ბერძნები აარსებენ ქალაქ ფაზისს. მის ზუსტ ადგილმდებარეობას მკვლევრები დღემდე იკვლევენ.',p_en:'Greeks from Miletus found the city of Phasis. Researchers are still studying its exact location.'},
+  {y:'1578',p:'ოსმალები იკავებენ ფოთს და ამაგრებენ მას. ამ პერიოდს უკავშირდება კოშკი, რომელშიც მოგვიანებით ნიკო ნიკოლაძე ცხოვრობდა.',p_en:'The Ottomans capture Poti and fortify it. The tower in which Niko Nikoladze later lived dates from this period.'},
+  {y:'1828',p:'ფოთს რუსეთის იმპერია იკავებს.',p_en:'The Russian Empire takes Poti.'},
+  {y:'1858',p:'ფოთი საპორტო ქალაქის სტატუსს იღებს.',p_en:'Poti receives the status of a port city.'},
+  {y:'1864',p:'ინათება შუქურა. მისი თუჯის კონსტრუქცია ლონდონში დამზადდა.',p_en:'The lighthouse is lit. Its cast-iron structure was made in London.'},
+  {y:'1894–1912',p:'ქალაქს ნიკო ნიკოლაძე ხელმძღვანელობს.',p_en:'Niko Nikoladze leads the city.'},
+  {y:'1906–1907',p:'შენდება ფოთის საკათედრო ტაძარი.',p_en:'The Poti Cathedral is built.'}
+];
+
+const sky=(a,b,body)=>`<rect width="200" height="100" fill="${a}"/><rect y="70" width="200" height="30" fill="${b}"/>${body}`;
+const art={
+ light:sky('#f4a27a','#12586f','<circle cx="55" cy="70" r="20" fill="#fff"/><rect y="70" width="200" height="30" fill="#12586f"/><path d="M130 85L136 28H148L154 85Z" fill="#fff"/><path d="M133 50H151L152 60H132Z" fill="#c2412d"/><rect x="136" y="18" width="12" height="10" fill="#ffd36b"/><path d="M133 19L142 9L151 19Z" fill="#c2412d"/><ellipse cx="142" cy="86" rx="28" ry="6" fill="#21384a"/>'),
+ church:sky('#9fd3ee','#4f9a5c','<rect x="55" y="46" width="90" height="36" fill="#e8c99b"/><rect x="78" y="32" width="44" height="20" fill="#d9ae79"/><path d="M76 33Q100 0 124 33Z" fill="#a9503a"/><path d="M99 8h2v10h-2zM95 11h10v2H95z" fill="#6b4a12"/><path d="M52 47Q65 28 78 47ZM122 47Q135 28 148 47Z" fill="#a9503a"/><path d="M92 82V66Q100 54 108 66V82ZM64 72V62Q68 56 72 62V72ZM128 72V62Q132 56 136 62V72Z" fill="#5b3a2a"/>'),
+ tower:sky('#c9b6e8','#6f8f4e','<rect x="80" y="28" width="40" height="56" fill="#b98a68"/><path d="M76 29L100 10L124 29Z" fill="#7a3b30"/><circle cx="100" cy="43" r="9" fill="#fff"/><path d="M100 37v6h5" stroke="#222" stroke-width="2" fill="none"/><path d="M94 84V68Q100 60 106 68V84Z" fill="#4a2f24"/>'),
+ park:sky('#bfe6f2','#5fa35a','<path d="M80 100L96 70H108L134 100Z" fill="#e6d3a8"/><path d="M38 80V55M162 80V50M60 74V58" stroke="#6b4a2f" stroke-width="5"/><circle cx="38" cy="45" r="19" fill="#2c7a4b"/><circle cx="162" cy="40" r="23" fill="#1f6b45"/><circle cx="60" cy="52" r="13" fill="#3f9460"/>'),
+ beach:sky('#8fd0f0','#1d7f9c','<circle cx="160" cy="25" r="14" fill="#fff"/><path d="M0 82Q60 70 120 84T200 82V100H0Z" fill="#5b5654"/><path d="M55 84L66 46" stroke="#fff" stroke-width="3"/><path d="M38 52Q62 22 92 54Z" fill="#c2412d"/>'),
+ lake:sky('#ffd9b0','#3c8c93','<path d="M0 72Q30 52 60 70T120 66T200 68V74H0Z" fill="#2f6b45"/><path d="M80 86H130L120 94H90Z" fill="#6b3f2a"/><path d="M60 30q7-8 14 0q7-8 14 0M110 20q5-6 10 0q5-6 10 0" stroke="#33414f" stroke-width="2" fill="none"/><path d="M15 100V76M23 100V82M180 100V74M188 100V80" stroke="#2f5b32" stroke-width="3"/>')
+};
+const photos={light:'photos/lighthouse.jpg',church:'photos/cathedral.jpg',tower:'photos/tower.jpg',park:'photos/park.jpg',beach:'photos/beach.jpg',lake:'photos/lake.jpg'};
+function usePhoto(li,x){
+  const img=new Image();img.className='pic';img.alt=pick(x,'t');
+  img.onload=()=>{const old=li.querySelector('svg.pic');if(old)old.replaceWith(img)};
+  img.src=photos[x.p];
+}
+
+const current={places:'see',events:'all',market:'all'};
+function draw(name){
+  const k=current[name],list=$(name);list.replaceChildren();
+  const rows=data[name].filter(x=>k==='all'||x.k.includes(k));
+  rows.forEach(x=>{
+    const li=el('li','item');
+    if(x.s)li.append(el('span','tag',t().sample));
+    if(x.p){
+      const box=el('div');
+      box.innerHTML=`<svg class="pic" viewBox="0 0 200 100" role="img" aria-label="${t().artPrefix}${pick(x,'t')}">${art[x.p]}</svg>`;
+      li.prepend(box.firstChild);
+      usePhoto(li,x);
+    }
+    li.append(el('h3','',pick(x,'t')),el('span','meta',pick(x,'d')));
+    contactBits(li,x);
+    list.append(li);
+  });
+  if(!rows.length)list.append(el('li','note',t().emptyCat));
+}
+
+const M='https://madloba.info/ka/poti/';
+const psp=M+'pharmacy/';
+const contacts=[
+ {c:'ph',t:'ავერსი ფარმა 24/7',t_en:'Aversi Pharma 24/7',a:'შოთა რუსთაველის რკალი 24',a_en:'Shota Rustaveli Arc 24',tel:['0493 22 81 17'],h:'24 საათი',h_en:'24 hours',g:[42.142407,41.67661],s:psp},
+ {c:'ph',t:'ავერსი ფარმა',t_en:'Aversi Pharma',a:'მეფე ფარნავაზის ქ. 7',a_en:'King Parnavaz St. 7',tel:['0493 27 55 38'],h:'ორშ–პარ 09:00–18:00',h_en:'Mon–Fri 09:00–18:00',g:[42.145244,41.676378],s:psp+'aversi-farma-ul-tsaria-farnavaza-7/'},
+ {c:'ph',t:'ფარმადეპო',t_en:'PharmaDepo',a:'მეფე ფარნავაზის ქ. 7',a_en:'King Parnavaz St. 7',tel:['032 240 00 04'],h:'09:00–23:00',g:[42.14493,41.67555],s:psp+'farmadepo/'},
+ {c:'ph',t:'ჯი-პი-სი (GPC)',t_en:'GPC',a:'შოთა რუსთაველის რკალი 24',a_en:'Shota Rustaveli Arc 24',tel:['032 271 07 07','591 40 85 27'],g:[42.142407,41.67661],s:'https://www.yell.ge/company.php?lan=geo&id=104682'},
+ {c:'ph',t:'პსპ №31',t_en:'PSP No. 31',a:'შოთა რუსთაველის რკალი 20',a_en:'Shota Rustaveli Arc 20',tel:['032 240 20 20'],h:'08:30–23:30',s:psp},
+ {c:'ph',t:'პსპ №160',t_en:'PSP No. 160',a:'სამეგრელოს მოედანი 1',a_en:'Samegrelo Square 1',tel:['032 240 20 20'],h:'08:30–22:00',s:psp},
+ {c:'ph',t:'პსპ №147',t_en:'PSP No. 147',a:'ლაგრანჟის ქ.',a_en:'Lagrange St.',tel:['032 240 20 20'],h:'08:30–22:00',s:psp},
+ {c:'ph',t:'ნეოფარმი',t_en:'Neopharm',a:'დავით აღმაშენებლის გამზ. 33',a_en:'David Agmashenebeli Ave. 33',tel:['577 66 15 92'],s:psp},
+ {c:'ph',t:'ნეოფარმი',t_en:'Neopharm',a:'სამეგრელოს მოედანი',a_en:'Samegrelo Square',tel:['577 13 19 59'],g:[42.14784,41.67965],s:psp+'apteka-neofarm-ploshchad-samegrelo/'},
+ {c:'ph',t:'იბერიფარმა',t_en:'Iberipharma',a:'აგრარული ბაზრის ტერიტორია',a_en:'Agrarian Market area',tel:['579 20 50 97'],s:psp},
+ {c:'ph',t:'აფთიაქი 36.6',t_en:'Pharmacy 36.6',a:'ნიკოლაძის სანაპირო',a_en:'Nikoladze Embankment',h:'24 საათი (სამუშაო დღეებში)',h_en:'24 hours (weekdays)',g:[42.14947,41.67856],s:psp+'pharmacy-36-6/'},
+ {c:'ph',t:'წითელი „ა“',t_en:'Red “A”',a:'ლარნაკის ქ. 2',a_en:'Larnaka St. 2',h:'ორშ–პარ 09:00–21:00, შაბ 09:00–20:00, კვ 09:00–19:00',h_en:'Mon–Fri 09:00–21:00, Sat 09:00–20:00, Sun 09:00–19:00',g:[42.16391,41.68184],s:psp+'pharmacy-red-a/'},
+ {c:'cl',t:'რეფერალური ჰოსპიტალი „სფერო“',t_en:'Referral Hospital “Sfero”',a:'გურიის ქ. 171',a_en:'Guria St. 171',tel:['032 255 05 05'],s:'https://vidal.ge/clinics/cities/foti'},
+ {c:'cl',t:'იქამედი ფოთი',t_en:'IkaMedi Poti',a:'ერეკლე II-ის ქ.',a_en:'Erekle II St.',tel:['0493 22 28 11'],h:'ორშ–პარ 09:00–22:00',h_en:'Mon–Fri 09:00–22:00',g:[42.14381,41.66947],s:M+'medical-centers/ikamedi-poti/'},
+ {c:'ut',t:'წყალმომარაგების ცხელი ხაზი',t_en:'Water supply hotline',d:'საქართველოს გაერთიანებული წყალმომარაგების კომპანია',d_en:'Georgian United Water Supply Company',tel:['032 293 00 00'],s:'https://moi.gov.ge/ka/agencies/water'},
+ {c:'ut',t:'ენერგო-პრო ჯორჯია',t_en:'Energo-Pro Georgia',d:'ელექტროენერგია',d_en:'Electricity',tel:['032 247 17 07'],s:'https://nomrebi.com/company/23-energopro-georgia'},
+ {c:'gov',t:'ფოთის მერია',t_en:'Poti City Hall',a:'დავით აღმაშენებლის ქ. 12',a_en:'David Agmashenebeli St. 12',tel:['0493 22 12 95'],g:[42.145484,41.668579],s:'https://www.yell.ge/company.php?lan=geo&id=117376'},
+ {c:'tr',t:'ფოთის რკინიგზის სადგური',t_en:'Poti Railway Station',a:'რეკვავას ქ. 1',a_en:'Rekvava St. 1',tel:['1331','032 219 95 11'],g:[42.150678,41.679254],s:'https://www.08.ge/organizations/view/77683/'}
+];
+
+const place=x=>x.g?x.g.join(','):(x.q||(x.a?`${pick(x,'t')}, ${pick(x,'a')}, ფოთი`:''));
+function link(cls,text,href){const a=el('a',cls,text);a.href=href;if(href.startsWith('http')){a.target='_blank';a.rel='noopener'}return a}
+function copyBtn(num){
+  const b=el('button','act',t().copyShort);b.type='button';
+  b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(num);b.textContent=t().copied}
+    catch{getSelection().selectAllChildren(b.parentNode.querySelector('.tel'));b.textContent=t().selected}
+  });
+  return b;
+}
+const phoneIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>';
+function contactBits(li,x){
+  if(x.tel){
+    const box=el('div','phones');
+    x.tel.forEach(num=>{
+      const r=el('div','ph'),a=link('tel','','tel:'+num.replace(/ /g,''));
+      a.innerHTML=phoneIcon;a.append(num);r.append(a,copyBtn(num));box.append(r);
+    });
+    li.append(box);
+  }else if(x.c)li.append(el('div','nophone',t().noPhone));
+  const p=place(x);
+  if(p){
+    const r=el('div','acts'),e=encodeURIComponent(p);
+    r.append(link('act go',t().viewMap,'https://www.google.com/maps/search/?api=1&query='+e),link('act',t().directions,'https://www.google.com/maps/dir/?api=1&destination='+e));
+    li.append(r);
+  }
+}
+
+let cat='ph';
+function drawServices(){
+  const q=$('search').value.trim().toLowerCase(),list=$('services');list.replaceChildren();
+  const cNames=t().catNames;
+  const rows=contacts.filter(x=>(cat==='all'||x.c===cat)&&[pick(x,'t'),pick(x,'a'),pick(x,'d'),cNames[x.c],x.t,x.a,x.d].filter(Boolean).join(' ').toLowerCase().includes(q)).sort((a,b)=>!!b.tel-!!a.tel);
+  rows.forEach(x=>{
+    const li=el('li','item');
+    li.append(el('h3','',pick(x,'t')),el('span','meta',pick(x,'a')||pick(x,'d')));
+    if(cat==='all')li.append(el('span','meta',cNames[x.c]));
+    if(pick(x,'h'))li.append(el('span','meta',t().hoursPrefix+pick(x,'h')));
+    contactBits(li,x);list.append(li);
+  });
+  if(!rows.length)list.append(el('li','note',t().notFound));
+  const m=t().allMaps[cat];$('allMap').hidden=!m;
+  if(m){$('allMapT').textContent=m[0];$('allMap').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(m[1])}
+}
+
+function drawSources(){
+  const box=$('sources');box.replaceChildren();
+  [...new Set(contacts.map(x=>x.s).filter(Boolean))].forEach(u=>{
+    const x=contacts.find(c=>c.s===u),shared=contacts.filter(c=>c.s===u).length>1;
+    box.append(link('',(shared?t().pharmacyCatalog:pick(x,'t'))+' · '+new URL(u).hostname.replace('www.',''),u));
+  });
+}
+
+$('search').addEventListener('input',drawServices);
+$('cats').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;
+  $('cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  drawServices();
+});
+$('where').addEventListener('input',e=>{
+  const w=e.target.value.trim(),a=$('whereMap');
+  a.hidden=!w;a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(w+', ფოთი');
+});
+
+const feedback=[];try{feedback.push(...JSON.parse(localStorage.getItem('potiFeedback')||'[]'))}catch{}
+function persistFb(){try{localStorage.setItem('potiFeedback',JSON.stringify(feedback))}catch{}}
+function snapshot(){return{places:data.places,events:data.events,market:data.market,contacts,feedback}}
+function applySnap(o){
+  for(const k of ['places','events','market'])if(Array.isArray(o[k]))data[k].splice(0,data[k].length,...o[k]);
+  if(Array.isArray(o.contacts))contacts.splice(0,contacts.length,...o.contacts);
+  if(Array.isArray(o.feedback)){feedback.splice(0,feedback.length,...o.feedback);persistFb()}
+}
+function persist(){const o=snapshot();delete o.feedback;try{localStorage.setItem('potiAdmin',JSON.stringify(o))}catch{}}
+try{const sv=localStorage.getItem('potiAdmin');if(sv)applySnap(JSON.parse(sv))}catch{}
+
+document.querySelectorAll('[data-filter]').forEach(row=>{
+  const name=row.dataset.filter;
+  row.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    current[name]=b.dataset.k;
+    row.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    draw(name);
+  });
+});
+
+$('copy').addEventListener('click',async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText('112');b.textContent=t().copied}
+  catch{getSelection().selectAllChildren(document.querySelector('.num'));b.textContent=t().numSelected}
+});
+$('photo').addEventListener('change',e=>{
+  const f=e.target.files[0],img=$('preview');
+  if(!f){img.hidden=true;return}
+  const r=new FileReader();r.onload=()=>{img.src=r.result;img.hidden=false};r.readAsDataURL(f);
+});
+$('report').addEventListener('submit',e=>{
+  e.preventDefault();const w=$('where').value.trim();
+  $('reportMsg').textContent=w?t().reportSent($('kind').value,w):t().reportNeedWhere;
+  if(!w)$('where').focus();
+});
+$('ad').addEventListener('submit',e=>{
+  e.preventDefault();const title=$('adTitle').value.trim();
+  if(!title){$('adMsg').textContent=t().adNeedTitle;$('adTitle').focus();return}
+  data.market.unshift({k:[$('adKind').value],t:title,d:t().trialListingDesc,s:1});
+  current.market='all';
+  document.querySelectorAll('[data-filter="market"] button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==='all'));
+  draw('market');$('adMsg').textContent=t().adAdded;$('adTitle').value='';
+});
+
+function route(){
+  const views=[...document.querySelectorAll('[data-view]')];
+  const h=location.hash.slice(1);
+  const id=views.some(v=>v.id===h&&h!=='siaxleebi')?h:'mtavari';
+  views.forEach(v=>v.hidden=v.id!==id);
+  $('hero').hidden=$('sceneBox').hidden=id!=='mtavari';
+  scrollTo(0,0);
+}
+function todayStr(){const d=new Date(),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()}
+function nowStr(){const d=new Date(),p=n=>String(n).padStart(2,'0');return todayStr()+' '+p(d.getHours())+':'+p(d.getMinutes())}
+
+function drawHistory(){
+  const ol=$('histList');ol.replaceChildren();
+  historyItems.forEach(x=>{
+    const li=el('li');
+    li.append(el('b','',pick(x,'y')),el('p','',pick(x,'p')));
+    ol.append(li);
+  });
+}
+
+/* ტრანსპორტი */
+const GT='https://gotrip.ge/blog/en/travel/how-to-get-to-poti-by-plane-train-bus-or-car/';
+const POTI_TRANS_URL='https://potitransport.ge/services/schedules-routes/';
+const trains=[
+ {t:'მატარებელი 874: თბილისი → ფოთი',t_en:'Train 874: Tbilisi → Poti',a:'17:30',b:'22:04',d:'4 სთ 34 წთ · ყოველდღე',d_en:'4 h 34 min · Daily',u:'https://georailway.com/ka/routes/874/'},
+ {t:'მატარებელი 873: ფოთი → თბილისი',t_en:'Train 873: Poti → Tbilisi',a:'08:10',b:'12:51',d:'4 სთ 41 წთ · ყოველდღე',d_en:'4 h 41 min · Daily',u:'https://georailway.com/ka/routes/873/'}];
+const buses=[
+ {t:'ქუთაისი → ფოთი',t_en:'Kutaisi → Poti',d:'ავტობუსი ქუთაისის მთავარი ავტოსადგურიდან (ჭავჭავაძის ქ. 67). ყოველ საათში 07:15-დან 19:00-მდე. გზა დაახლოებით 2 საათია, ფასი 7 ლარი.',d_en:'Bus from Kutaisi main bus station (Chavchavadze St. 67). Every hour from 07:15 to 19:00. The trip takes about 2 hours and costs 7 GEL.'},
+ {t:'ბათუმი → ფოთი',t_en:'Batumi → Poti',d:'მიკროავტობუსი გადის, როცა ივსება, დაახლოებით ყოველ საათში. გზა 1 საათი და 35 წუთია, ფასი 5 ლარი.',d_en:'The minibus leaves when full, roughly every hour. The trip takes 1 hour 35 minutes and costs 5 GEL.'},
+ {t:'თბილისი → ქუთაისი → ფოთი',t_en:'Tbilisi → Kutaisi → Poti',d:'თბილისიდან ქუთაისამდე ავტობუსი ორთაჭალის ავტოსადგურიდან გადის 01:00 და 16:00 საათზე (დაახლოებით 3 სთ 30 წთ, 30 ლარი). ქუთაისიდან ფოთამდე იგივე ავტობუსი, რაც ზემოთაა. სულ დაახლოებით 5,5 საათი და 37 ლარი.',d_en:'From Tbilisi to Kutaisi, buses leave Ortachala bus station at 01:00 and 16:00 (about 3 h 30 min, 30 GEL). From Kutaisi to Poti, take the bus described above. In total about 5.5 hours and 37 GEL.'}];
+const city=[
+ ['1','ბაზარი – პორტი – ბაზარი (წრიული)','Bazari – Port – Bazari (circular)','08:00–21:30','≈30 წთ','≈30 min'],
+ ['2','ბაზარი – ცენტრი – ახალი უბანი – მალთაყვა','Bazari – Center – New District – Maltakva','06:30–21:10','≈40 წთ','≈40 min'],
+ ['3','ბაზარი – ნაბადა – ბაზარი','Bazari – Nabada – Bazari','06:30–22:30','≈40 წთ','≈40 min'],
+ ['4','ბაზარი – შუქურა – პორტი – რკინიგზის სადგური – ბაზარი','Bazari – Lighthouse – Port – Railway Station – Bazari','07:30–21:30','≈40 წთ','≈40 min'],
+ ['5','სამეგრელოს მოედანი – სპორტკომპლექსი – რაგბის არენა – რკინიგზის სადგური – პორტი – ცენტრი','Samegrelo Square – Sports Complex – Rugby Arena – Railway Station – Port – Center','08:20–21:40','≈50 წთ','≈50 min'],
+ ['6','სამეგრელოს მოედანი – რკინიგზის სადგური – ნაბადა – მე-7 კმ – პორტი','Samegrelo Square – Railway Station – Nabada – 7th km – Port','07:30–20:00','≈1 სთ 40 წთ','≈1 h 40 min'],
+ ['7','ბაზარი – პორტი – ნაბადა – მზარელუას ქ. – პორტი – ბაზარი','Bazari – Port – Nabada – Mzarelua St. – Port – Bazari','07:55–20:00','≈80 წთ','≈80 min'],
+ ['8','მალთაყვა – ნაბადა','Maltakva – Nabada','08:10–22:40','≈80 წთ','≈80 min'],
+ ['10','ბაზარი – ახალი უბანი','Bazari – New District','08:00–20:00','≈80 წთ','≈80 min']];
+
+function drawTransport(){
+  const tl=$('trainList');tl.replaceChildren();
+  trains.forEach(x=>{
+    const li=el('li','item'),r=el('div','times');
+    r.append(el('b','',x.a),el('span','','→'),el('b','',x.b));
+    li.append(el('h3','',pick(x,'t')),r,el('span','meta',pick(x,'d')),el('span','meta',t().trainTicket));
+    const ac=el('div','acts');
+    ac.append(link('act go',t().timetableBtn,x.u),link('act',t().ticketsBtn,'https://gr.com.ge/ka/schedule'));
+    li.append(ac);tl.append(li);
+  });
+  const bl=$('busList');bl.replaceChildren();
+  buses.forEach(x=>{
+    const li=el('li','item');
+    li.append(el('h3','',pick(x,'t')),el('span','meta',pick(x,'d')));
+    const ac=el('div','acts single');
+    ac.append(link('act',t().sourceLbl,GT));
+    li.append(ac);
+    bl.append(li);
+  });
+  const cl=$('cityList');cl.replaceChildren();
+  city.forEach(x=>{
+    const li=el('li','item');
+    const head=el('div','route-head');
+    const no=el('span','no',x[0]);
+    no.style.setProperty('--c','#1d5fa8');
+    const routeName=lang==='en'?x[2]:x[1];
+    const intervalVal=lang==='en'?x[5]:x[4];
+    head.append(no,el('span','route-title',routeName));
+
+    const rmeta=el('div','route-meta');
+    rmeta.append(
+      el('span','',t().cityHoursPrefix+x[3]),
+      el('span','',t().cityIntervalPrefix+intervalVal)
+    );
+
+    const ac=el('div','acts single');
+    ac.append(link('act go',t().routeDetailsBtn,POTI_TRANS_URL));
+
+    li.append(head,rmeta,ac);
+    cl.append(li);
+  });
+  const cn=$('cityNote');
+  cn.replaceChildren(el('span','meta',t().cityNoteText));
+  contactBits(cn,{tel:['577 64 13 33']});
+  cn.append(link('src',t().sourceLbl,POTI_TRANS_URL));
+}
+
+/* მზე და ზღვა */
+function sunTimes(date,lat,lon,tz){
+  const R=Math.PI/180,jd=Date.UTC(date.getFullYear(),date.getMonth(),date.getDate(),12-tz)/86400000+2440587.5,T=(jd-2451545)/36525;
+  const L0=(280.46646+T*(36000.76983+T*0.0003032))%360,M=357.52911+T*(35999.05029-0.0001537*T),e=0.016708634-T*(0.000042037+0.0000001267*T);
+  const C=Math.sin(M*R)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*M*R)*(0.019993-0.000101*T)+Math.sin(3*M*R)*0.000289;
+  const om=125.04-1934.136*T,lam=L0+C-0.00569-0.00478*Math.sin(om*R);
+  const eps=23+(26+(21.448-T*(46.815+T*(0.00059-T*0.001813)))/60)/60+0.00256*Math.cos(om*R);
+  const dec=Math.asin(Math.sin(eps*R)*Math.sin(lam*R))/R,yv=Math.tan(eps*R/2)**2;
+  const eqt=4*(yv*Math.sin(2*L0*R)-2*e*Math.sin(M*R)+4*e*yv*Math.sin(M*R)*Math.cos(2*L0*R)-0.5*yv*yv*Math.sin(4*L0*R)-1.25*e*e*Math.sin(2*M*R))/R;
+  const ha=Math.acos(Math.cos(90.833*R)/(Math.cos(lat*R)*Math.cos(dec*R))-Math.tan(lat*R)*Math.tan(dec*R))/R,noon=720-4*lon-eqt+tz*60;
+  return{rise:noon-4*ha,set:noon+4*ha};
+}
+const hm=m=>{m=Math.round(m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const seaT=[
+  ['იანვარი','January',11],['თებერვალი','February',10],['მარტი','March',10],
+  ['აპრილი','April',12],['მაისი','May',16],['ივნისი','June',23],
+  ['ივლისი','July',26],['აგვისტო','August',27],['სექტემბერი','September',25],
+  ['ოქტომბერი','October',21],['ნოემბერი','November',17],['დეკემბერი','December',14]
+];
+function drawWeather(){
+  const now=new Date(),s=sunTimes(now,42.15,41.672,4),len=Math.round(s.set-s.rise);
+  $('sunDate').textContent=todayStr();$('sunRise').textContent=hm(s.rise);$('sunSet').textContent=hm(s.set);
+  $('sunLen').textContent=t().dayLen(Math.floor(len/60),len%60);
+  const box=$('seaBars');box.replaceChildren();
+  seaT.forEach((x,i)=>{
+    const r=el('div',i===now.getMonth()?'now':''),sp=el('span','t'),b=el('i');
+    b.style.width=(x[2]/30*100)+'%';sp.append(b);
+    r.append(el('span','',lang==='en'?x[1]:x[0]),sp,el('span','',x[2]+'°'));
+    box.append(r);
+  });
+  const w=$('wxLinks');
+  w.replaceChildren(link('act go',t().windBtn,'https://www.windy.com/42.150/41.672'),link('act',t().weatherBtn,'https://www.google.com/search?q='+encodeURIComponent(t().weatherBtn)));
+}
+
+/* შეთავაზება */
+$('fb').addEventListener('submit',e=>{
+  e.preventDefault();const m=$('fbMsg').value.trim();
+  if(!m){$('fbOut').textContent=t().fbNeedMsg;$('fbMsg').focus();return}
+  feedback.unshift({ts:nowStr(),ty:$('fbType').value,m,c:$('fbContact').value.trim()});persistFb();
+  $('fbMsg').value='';$('fbContact').value='';$('fbOut').textContent=t().fbSaved;
+  if(logged)adminDraw();
+});
+
+const ADMIN_PASS='poti2026';
+const L={places:{t:'ადგილები',t_en:'Places',cats:{see:'ვნახო',eat:'ვჭამო',stay:'დავრჩე'},cats_en:{see:'See',eat:'Eat',stay:'Stay'},arr:()=>data.places},events:{t:'აფიშა',t_en:'Events',arr:()=>data.events},feedback:{t:'შეთავაზებები',t_en:'Suggestions',arr:()=>feedback},market:{t:'ბაზარი',t_en:'Market',cats:{craft:'ხელოსნები',biz:'მეწარმეები',job:'ვაკანსიები'},cats_en:{craft:'Artisans',biz:'Entrepreneurs',job:'Vacancies'},arr:()=>data.market},contacts:{t:'ნომრები',t_en:'Numbers',cats:I18N.ka.catNames,cats_en:I18N.en.catNames,arr:()=>contacts}};
+let aList='places',logged=false;try{logged=sessionStorage.getItem('adm')==='1'}catch{}
+function redrawAll(){drawHistory();drawTransport();drawWeather();drawSources();draw('places');draw('events');draw('market');drawServices();if(logged)adminDraw()}
+function adminShow(){$('login').hidden=logged;$('panel').hidden=!logged;if(logged)adminDraw()}
+function adminDraw(){
+  const catsMap=lang==='en'?(L[aList].cats_en||L[aList].cats):(L[aList].cats||{});
+  document.querySelectorAll('#adminTabs button').forEach(b=>{
+    b.setAttribute('aria-pressed',b.dataset.l===aList);
+    b.textContent=t().admTabs[b.dataset.l];
+  });
+  const cfg=L[aList],sel=$('aCat');sel.replaceChildren();
+  Object.entries(catsMap).forEach(([k,v])=>{const o=el('option','',v);o.value=k;sel.append(o)});
+  $('rCat').hidden=!cfg.cats;$('rEv').hidden=aList!=='events';
+  $('rTel').hidden=aList==='events';$('rAddr').hidden=aList==='events';$('rHours').hidden=aList!=='contacts';
+  $('rDesc').hidden=aList==='contacts';$('adminForm').hidden=$('adminFormT').hidden=aList==='feedback';
+  $('adminListT').textContent=t().adminListT(pick(cfg,'t'));
+  const list=$('adminList');list.replaceChildren();
+  if(aList==='feedback'){
+    feedback.forEach((x,i)=>{
+      const li=el('li','item adm'),d=el('div');
+      d.append(el('h3','',x.ty),el('span','meta',x.ts+(x.c?' · '+x.c:'')),el('p','',x.m));
+      const b=el('button','act danger',t().delBtn);b.type='button';
+      b.addEventListener('click',()=>{
+        if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent=t().sureBtn;setTimeout(()=>{b.classList.remove('sure');b.textContent=t().delBtn},3500);return}
+        feedback.splice(i,1);persistFb();adminDraw();
+      });
+      li.append(d,b);list.append(li);
+    });
+    if(!feedback.length)list.append(el('li','note',t().noFeedback));return;
+  }
+  cfg.arr().forEach((x,i)=>{
+    const li=el('li','item adm'),d=el('div');
+    const cat=aList==='events'?(x.k||[]).map(k=>t().evFilter[k]).join(', '):catsMap[x.k?x.k[0]:x.c];
+    d.append(el('h3','',pick(x,'t')),el('span','meta',[cat,x.date,pick(x,'d')||pick(x,'a')].filter(Boolean).join(' · ')));
+    const b=el('button','act danger',t().delBtn);b.type='button';
+    b.addEventListener('click',()=>{
+      if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent=t().sureBtn;setTimeout(()=>{b.classList.remove('sure');b.textContent=t().delBtn},3500);return}
+      cfg.arr().splice(i,1);persist();redrawAll();adminDraw();
+    });
+    li.append(d,b);list.append(li);
+  });
+  if(!list.children.length)list.append(el('li','note',t().emptyList));
+}
+$('login').addEventListener('submit',e=>{e.preventDefault();
+  if($('pass').value===ADMIN_PASS){logged=true;try{sessionStorage.setItem('adm','1')}catch{}$('pass').value='';$('loginMsg').textContent='';adminShow()}
+  else{$('loginMsg').textContent=t().wrongPass;$('pass').focus()}
+});
+$('logout').addEventListener('click',()=>{logged=false;try{sessionStorage.removeItem('adm')}catch{}adminShow()});
+$('adminTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;aList=b.dataset.l;$('adminMsg').textContent='';adminDraw()});
+$('adminForm').addEventListener('submit',e=>{e.preventDefault();
+  const title=$('aTitle').value.trim(),desc=$('aDesc').value.trim(),addr=$('aAddr').value.trim(),tel=$('aTel').value.trim(),hrs=$('aHours').value.trim(),c=$('aCat').value;
+  if(!title){$('adminMsg').textContent=t().needName;$('aTitle').focus();return}
+  let x;
+  if(aList==='events'){const k=['today','week','free'].filter(n=>$('ev'+n[0].toUpperCase()+n.slice(1)).checked);x={k:k.length?k:['week'],t:title,d:desc}}
+  else if(aList==='contacts'){x={c,t:title};if(addr)x.a=addr;if(hrs)x.h=hrs}
+  else{x={k:[c],t:title,d:desc};if(addr)x.q=addr;else if(aList==='places')x.q=title+', ფოთი'}
+  if(tel&&aList!=='events')x.tel=[tel];
+  L[aList].arr().unshift(x);persist();redrawAll();adminDraw();
+  ['aTitle','aDesc','aAddr','aTel','aHours'].forEach(i=>$(i).value='');document.querySelectorAll('#rEv input').forEach(i=>i.checked=false);
+  $('adminMsg').textContent=t().addedTop;
+});
+$('exp').addEventListener('click',async()=>{const b=$('box');b.hidden=false;b.value=JSON.stringify(snapshot(),null,1);try{await navigator.clipboard.writeText(b.value);$('adminMsg').textContent=''}catch{b.select()}});
+$('imp').addEventListener('click',()=>{const b=$('box');
+  if(b.hidden||!b.value.trim()){b.hidden=false;b.value='';b.placeholder=t().impPh;b.focus();return}
+  try{applySnap(JSON.parse(b.value));persist();redrawAll();adminDraw();b.hidden=true}catch{b.value='';b.placeholder=t().impBad}
+});
+$('reset').addEventListener('click',e=>{const b=e.currentTarget;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent=t().sureBtn;setTimeout(()=>{b.classList.remove('sure');b.textContent=t().resetBtn},3500);return}
+  try{localStorage.removeItem('potiAdmin')}catch{}location.reload()
+});
+
+function renderNav(){
+  const nav=$('mtavari');nav.setAttribute('aria-label',t().sections);
+  const icons=[
+    '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>',
+    '<path d="M12 3L2 21h20zM12 10v5M12 18v.1"/>',
+    '<path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"/>',
+    '<path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/>',
+    '<path d="M3 9l2-6h14l2 6zM5 9v12h14V9M9 21v-7h6v7"/>',
+    '<path d="M12 3a9 9 0 11-9 9M3 4v5h5M12 7v5l4 2"/>',
+    '<path d="M5 4h14a1 1 0 011 1v11H4V5a1 1 0 011-1zM4 11h16M7 19v2M17 19v2M7.500 15h.01M16.500 15h.01"/>',
+    '<path d="M12 3v2M4.200 7.200l1.400 1.400M19.800 7.200l-1.400 1.400M7 14a5 5 0 119.500-2A4 4 0 1117 20H8a3 3 0 01-1-6z"/>',
+    '<path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/>'
+  ];
+  nav.replaceChildren(...t().nav.map(([href,title,sub],idx)=>{
+    const a=el('a','tile');a.href=href;
+    a.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[idx]}</svg>`;
+    a.append(el('strong','',title),el('span','',sub));
+    return a;
+  }));
+}
+
+function fillSelect(id,opts){
+  const s=$(id),prev=s.selectedIndex;s.replaceChildren();
+  opts.forEach(v=>{const o=el('option','',v);o.value=v;s.append(o)});
+  if(prev>=0&&prev<opts.length)s.selectedIndex=prev;
+}
+
+function applyStaticLabels(){
+  document.documentElement.lang=lang;
+  document.title=t().title;
+  document.querySelectorAll('.lang-opt').forEach(b=>{
+    b.setAttribute('aria-pressed',b.dataset.lang===lang);
+  });
+  $('heroTitle').textContent=t().heroTitle;
+  $('heroTitle').setAttribute('aria-label',t().heroTitle);
+  $('heroSub').textContent=t().heroSub;
+  renderNav();
+
+  $('guideH2').textContent=t().guideH2;
+  document.querySelectorAll('[data-filter="places"] button').forEach(b=>{b.textContent=t().placeFilter[b.dataset.k]});
+
+  $('probH2').textContent=t().probH2;
+  $('probNote').textContent=t().probNote;
+  $('lblPhoto').textContent=t().lblPhoto;
+  $('preview').alt=t().previewAlt;
+  $('lblWhere').textContent=t().lblWhere;
+  $('where').placeholder=t().wherePh;
+  $('lblKind').textContent=t().lblKind;
+  fillSelect('kind',t().kinds);
+  $('whereMap').textContent=t().whereMap;
+  $('btnReport').textContent=t().btnReport;
+
+  $('evH2').textContent=t().evH2;
+  $('evNote').textContent=t().evNote;
+  document.querySelectorAll('[data-filter="events"] button').forEach(b=>{b.textContent=t().evFilter[b.dataset.k]});
+
+  $('numH2').textContent=t().numH2;
+  $('emTitle').textContent=t().emTitle;
+  $('emSub').textContent=t().emSub;
+  $('copy').textContent=t().copy;
+  document.querySelectorAll('#cats button').forEach(b=>{b.textContent=t().catFilter[b.dataset.c]});
+  $('lblSearch').textContent=t().lblSearch;
+  $('search').placeholder=t().searchPh;
+  $('allMapSub').textContent=t().allMapSub;
+  $('dirMeta').textContent=t().dirMeta;
+  $('srcSum').textContent=t().srcSum;
+
+  $('mktH2').textContent=t().mktH2;
+  document.querySelectorAll('[data-filter="market"] button').forEach(b=>{b.textContent=t().mktFilter[b.dataset.k]});
+  $('adH3').textContent=t().adH3;
+  $('lblAdTitle').textContent=t().lblAdTitle;
+  $('lblAdKind').textContent=t().lblAdKind;
+  fillSelect('adKind',Object.entries(t().mktFilter).filter(([k])=>k!=='all').map(([k,v])=>({k,v})).map(o=>o.v));
+  [...$('adKind').options].forEach((o,i)=>{o.value=['craft','biz','job'][i]});
+  $('btnAd').textContent=t().btnAd;
+
+  $('histH2').textContent=t().histH2;
+
+  $('trH2').textContent=t().trH2;
+  $('trNote').textContent=t().trNote;
+  $('trTrainH3').textContent=t().trTrainH3;
+  $('trBusH3').textContent=t().trBusH3;
+  $('trCityH3').textContent=t().trCityH3;
+  $('cityBannerT').textContent=t().cityBannerT;
+  $('cityBannerSub').textContent=t().cityBannerSub;
+  $('cityOfficialBtn').textContent=t().cityOfficialBtn;
+
+  $('wxH2').textContent=t().wxH2;
+  $('sunH3').textContent=t().sunH3;
+  $('riseLbl').textContent=t().riseLbl;
+  $('setLbl').textContent=t().setLbl;
+  $('seaH3').textContent=t().seaH3;
+  $('seaNote').textContent=t().seaNote;
+  $('seaSrc').textContent=t().sourceLbl;
+  $('fcH3').textContent=t().fcH3;
+  $('fcNote').textContent=t().fcNote;
+
+  $('fbH2').textContent=t().fbH2;
+  $('fbLead').textContent=t().fbLead;
+  $('fbNote').textContent=t().fbNote;
+  $('lblFbType').textContent=t().lblFbType;
+  fillSelect('fbType',t().fbTypes);
+  $('lblFbMsg').textContent=t().lblFbMsg;
+  $('lblFbContact').textContent=t().lblFbContact;
+  $('btnFb').textContent=t().btnFb;
+
+  $('admH2').textContent=t().admH2;
+  $('lblPass').textContent=t().lblPass;
+  $('btnLogin').textContent=t().btnLogin;
+  $('admNote').textContent=t().admNote;
+  $('adminFormT').textContent=t().adminFormT;
+  $('lblCat').textContent=t().lblCat;
+  $('evTodayL').textContent=t().evFilter.today;
+  $('evWeekL').textContent=t().evFilter.week;
+  $('evFreeL').textContent=t().evFilter.free;
+  $('lblName').textContent=t().lblName;
+  $('lblDesc').textContent=t().lblDesc;
+  $('lblAddr').textContent=t().lblAddr;
+  $('lblTel').textContent=t().lblTel;
+  $('lblHours').textContent=t().lblHours;
+  $('btnAdd').textContent=t().btnAdd;
+  $('exp').textContent=t().expBtn;
+  $('imp').textContent=t().impBtn;
+  $('reset').textContent=t().resetBtn;
+  $('logout').textContent=t().logoutBtn;
+  $('box').setAttribute('aria-label',t().boxLabel);
+
+  $('footAdm').textContent=t().footAdm;
+}
+
+function setLang(l){
+  lang=l;
+  applyStaticLabels();
+  redrawAll();
+  try{localStorage.setItem('potiLang',l)}catch{}
+}
+
+document.querySelector('.lang-switch').addEventListener('click',e=>{
+  const b=e.target.closest('.lang-opt');
+  if(!b)return;
+  setLang(b.dataset.lang);
+});
+adminShow();
+addEventListener('hashchange',route);
+route();
+setLang((()=>{try{return localStorage.getItem('potiLang')==='en'?'en':'ka'}catch{return 'ka'}})());
+</script>
+
+</body>
+</html>
